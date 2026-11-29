@@ -4,6 +4,14 @@
   "publisher": "Legacy AI",
   "editions": [
     {
+      "slug": "2026-11-29",
+      "date": "2026-11-29",
+      "title": "Cloudflare turns your whole site into an agent-readable index with one toggle",
+      "excerpt": "Search for Agents creates a search index of your zone, exposes a search API from your own domain, and lets AI agents find it. Before you flip it on, check what they will actually find.",
+      "duration": "8:20",
+      "url": "/editions/2026-11-29/"
+    },
+    {
       "slug": "2026-11-27",
       "date": "2026-11-27",
       "title": "ruby2shell can corrupt memory in a default Rails app before login",

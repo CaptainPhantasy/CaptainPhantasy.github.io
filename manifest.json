@@ -4,6 +4,14 @@
   "publisher": "Legacy AI",
   "editions": [
     {
+      "slug": "2026-12-03",
+      "date": "2026-12-03",
+      "title": "Your .env.example is a rumor, and Cloudflare just bought the fix",
+      "excerpt": "Varlock, the open-source env var toolkit, joins Cloudflare with a schema file that replaces guesswork with validation \u2014 and it stays MIT licensed and vendor-neutral.",
+      "duration": "8:24",
+      "url": "/editions/2026-12-03/"
+    },
+    {
       "slug": "2026-11-29",
       "date": "2026-11-29",
       "title": "Cloudflare turns your whole site into an agent-readable index with one toggle",

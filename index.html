@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F5EDE0">
-<title>Cloudflare turns your whole site into an agent-readable index with one toggle — The Working Copy</title>
-<meta name="description" content="Search for Agents creates a search index of your zone, exposes a search API from your own domain, and lets AI agents find it. Before you flip it on, check what they will actually find.">
-<meta property="og:title" content="Cloudflare turns your whole site into an agent-readable index with one toggle — The Working Copy">
-<meta property="og:description" content="Search for Agents creates a search index of your zone, exposes a search API from your own domain, and lets AI agents find it. Before you flip it on, check what they will actually find.">
+<title>Your .env.example is a rumor, and Cloudflare just bought the fix — The Working Copy</title>
+<meta name="description" content="Varlock, the open-source env var toolkit, joins Cloudflare with a schema file that replaces guesswork with validation — and it stays MIT licensed and vendor-neutral.">
+<meta property="og:title" content="Your .env.example is a rumor, and Cloudflare just bought the fix — The Working Copy">
+<meta property="og:description" content="Varlock, the open-source env var toolkit, joins Cloudflare with a schema file that replaces guesswork with validation — and it stays MIT licensed and vendor-neutral.">
 <meta property="og:type" content="article">
 
 
@@ -91,7 +91,7 @@
 <div class="shell">
   <aside class="rail" aria-label="Article navigation">
     <div class="rail-block">
-      <p class="rail-date">November 29, 2026<span>Edition 012</span></p>
+      <p class="rail-date">December 3, 2026<span>Edition 013</span></p>
       <nav class="rail-nav" aria-label="In this article">
         <a class="rail-link" href="#story">The story</a>
         <a class="rail-link" href="#why">Why it matters</a>
@@ -120,10 +120,10 @@
     <p class="publication-intro">Practical notes from building agents, tools, and useful software. Each article connects an idea to code you can run—with source links, clear setup steps, and enough explanation to make it your own.</p>
 
     <header class="article-head">
-      <h1>Cloudflare turns your whole site into an agent-readable index with one toggle</h1>
-      <p class="article-lede">Cloudflare&#x27;s new Search for Agents puts a toggle in your dashboard: turn it on for your zone, and Cloudflare builds a search index of your content, keeps it fresh, and exposes search APIs from your own domain. The pitch is that any AI agent can then find and query your site without you building retrieval infrastructure. The catch is the same as always: you have to know what your site actually serves before you invite robots to index it.</p>
+      <h1>Your .env.example is a rumor, and Cloudflare just bought the fix</h1>
+      <p class="article-lede">Every project has that one file listing which environment variables the app needs, and nobody trusts it. Varlock, an open-source toolkit that gives your environment variables an actual schema, is joining Cloudflare — and the announcement promises it stays open source, MIT licensed, and vendor-neutral, while bringing its approach to secrets across local development, production, and AI workflows.</p>
       <div class="meta-line">
-        <span>November 29, 2026</span>
+        <span>December 3, 2026</span>
         <span class="meta-sep" aria-hidden="true"></span>
         <span>4 min read</span>
         <span class="chip">Repository tools</span>
@@ -137,7 +137,7 @@
           <span class="listen-icon" aria-hidden="true"><svg class="icon"><use href="#i-headphones"/></svg></span>
           <span class="listen-bar-copy">
             <strong id="listen-title">Listen to this article</strong>
-            <span class="mono" data-audio-clock>8:20</span>
+            <span class="mono" data-audio-clock>8:24</span>
           </span>
           <svg class="icon listen-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
         </button>
@@ -154,23 +154,25 @@
           <button class="listen-control" data-audio-back aria-label="Rewind 10 seconds"><span class="mono">-10</span></button>
           <button class="listen-control" data-audio-stop aria-label="Stop audio">Stop</button>
           <button class="listen-control" data-audio-forward aria-label="Forward 10 seconds"><span class="mono">+10</span></button>
-          <a class="listen-control" href="/assets/audio/2026-11-29.699b70a024.mp3" download>Download</a>
+          <a class="listen-control" href="/assets/audio/2026-12-03.10a05b9b0b.mp3" download>Download</a>
         </div>
       </div>
-      <audio id="articleAudio" src="/assets/audio/2026-11-29.699b70a024.mp3" preload="metadata"></audio>
+      <audio id="articleAudio" src="/assets/audio/2026-12-03.10a05b9b0b.mp3" preload="metadata"></audio>
     </section>
 
     <div class="article-body">
       <section id="story">
-<h2>What the toggle actually does</h2>
-<p>A &quot;zone,&quot; in Cloudflare&#x27;s vocabulary, is one website you run through their network. For a while, Cloudflare&#x27;s AI Search service could add your website as a data source — it crawls your pages, converts them, and indexes them — but you had to manually create and configure the instance, then wire up the search endpoints on your domain and make sure agents knew where the index lived. That&#x27;s real integration work, and it&#x27;s exactly the work most of us never get around to.</p>
-<p>Search for Agents collapses that setup into one switch. Flip it on and Cloudflare creates the AI Search instance for your zone, starts indexing your content automatically, and makes search discoverable from your own domain. It&#x27;s a sibling to their earlier Markdown for Agents feature, where Cloudflare converts any HTML page to Markdown on the fly for enabled zones — same philosophy, one more step toward a web that AI agents can read natively. The service also supports native HTTP QUERY, a newer request method where you ask for exactly the data you want instead of fetching a whole page.</p>
-<h2>Know what your site serves before the crawler does</h2>
-<p>Here&#x27;s the thing about a toggle that makes your site searchable: the crawler indexes your pages — the HTML a visitor would get — not the repository behind them. So the real pre-flight check is knowing which pages your site actually publishes: the docs files that become agent-readable text, the entry points that shape what those pages do, and the big content files whose text will dominate your index. The Run this block below gives you a dry run of that check against the repo that builds your site. It lists the entry points, the documentation files, and the biggest files by size, without changing anything.</p>
-<p>Walk through it like this: run the script in the repo that builds the site you&#x27;d toggle on. Read the entry points first — those decide which pages exist and what they serve. Then read the doc files, because their text is closest to what the crawler will convert and index. Finally, look at the biggest files: if any of them hold content you assumed was buried or unlisted, remember that Cloudflare&#x27;s crawler follows your public pages, not your intentions. Be honest about the gap — a file in your repo isn&#x27;t necessarily a page on your site — but a stale README or an accidentally published draft in that repo has a way of becoming one. The output is a plain list you can eyeball in a minute, and that minute is the difference between &quot;searchable&quot; and &quot;searchable, whoops.&quot;</p>
+<h2>What actually changed</h2>
+<p>Varlock is a toolkit for managing environment variables and secrets — the configuration knobs and API keys your app reads at startup. Cloudflare announced the project is joining the company, but with an unusual promise attached: Varlock will remain actively developed, open source under the MIT license, and vendor-neutral. Cloudflare says it will invest in an open standard for environment configuration and bring Varlock&#x27;s approach into its Secrets Store and the rest of its Developer Platform.</p>
+<p>Why bother? Because the status quo is genuinely silly. To figure out which environment variables an application needs, you usually piece together clues from a stale .env.example file, a README, custom validation code, and comments scattered across the repository. Meanwhile, sensitive API keys sit in plaintext .env files on developer laptops, get pasted into chat messages, and end up copied into multiple dashboards. Rotating a key becomes a chore teams put off until something leaks.</p>
+<p>The new wrinkle is coding agents. Cloudflare&#x27;s post is blunt about this: AI assistants turned this fragile chore into an immediate security risk. An agent with access to your environment can read a key, echo it into a log, or paste it somewhere it shouldn&#x27;t go — precisely because nothing tells the agent which variables are sensitive or even which ones exist.</p>
+<h2>The technique: know what your agent can see before it does</h2>
+<p>The core idea Varlock pushes — replace the rumor file with a schema — starts with a simpler habit you can adopt today: audit your environment before you point an agent at your repo. Instead of wondering which provider keys and base URLs your setup exposes, enumerate them on purpose, without printing the secrets themselves. That&#x27;s exactly what the example below does: it lists the names of the keys and endpoints your environment defines and masks the values, so you learn the shape of your exposure without leaking the goods.</p>
+<p>Run it in your own repository. Inputs: your current shell environment, plus any .env-style files the script notices. Steps: it walks the environment, picks out variables that look like provider API keys or model endpoints by name, and prints the variable names with the values redacted. Observable output: a short list like a provider key name, a base URL, and a model name — enough to ask, &quot;wait, why does my local environment know all of that?&quot; If a variable surprises you, that&#x27;s your rotation candidate. Cloudflare&#x27;s own framing: rotating a key becomes a chore teams put off — find the chores early.</p>
+<p>Then take the schema step. Varlock replaces .env.example with a .env.schema file that you commit, so the list of required variables is declared once, validated, and machine-readable rather than folklore. That means an agent, a teammate, or a new CI job can learn what configuration exists without reading a comment from three years ago. Sensitive values stay out of the plaintext files where they currently live on laptops and in chat messages.</p>
 <h2>What to do next</h2>
-<p>Run the check on your own repo today, and cross it against what your site actually serves — your sitemap or your routes are the ground truth. If the picture looks fine — entry points intentional, docs current, no surprise bulk going out as pages — then the toggle decision is easy, and the source post walks through what Cloudflare sets up on your behalf.</p>
-<p>If the picture makes you wince, you just found work you&#x27;d otherwise have discovered from an agent helpfully quoting a stale README at a customer. Fix the files, confirm the published pages are the ones you meant, and only then decide whether your site joins the agent-readable web. The robots are coming either way; at least this way you&#x27;ve read what they&#x27;ll read.</p>
+<p>First, run the audit script from the Run this block against your own repo and look at what&#x27;s visible. Second, start a .env.schema file (or your equivalent) listing the variables your app genuinely requires, so the next person — human or otherwise — reads a declaration instead of a rumor. Third, rotate any key that surprised you in the audit.</p>
+<p>Keep an eye on the open standard work, too. Cloudflare says it is building standards to protect secrets across local development, production, and AI workflows, with Varlock staying vendor-neutral. If a schema for environment configuration becomes a shared convention, the tool that reads it will matter less than the fact that it exists — which is the whole point of doing this in the open rather than behind a plan upgrade.</p>
       </section>
 
 
@@ -178,9 +180,9 @@
       <section id="why">
         <h2>Why it matters</h2>
         <ul class="checklist">
-          <li>You can make your site queryable by AI agents with one toggle — no self-built search index, crawler, or retrieval plumbing.</li>
-          <li>A toggle that indexes your site means your published docs and forgotten drafts become first-class agent content — a quick audit is the cheap insurance.</li>
-          <li>Knowing your entry points, docs, and biggest files is useful for every future &quot;should I expose this&quot; decision, not just this one.</li>
+          <li>Coding agents read your environment as easily as you do, so unenumerated secrets are now exposed to a coworker that never forgets and occasionally logs things.</li>
+          <li>A schema file turns &#x27;which env vars does this app need?&#x27; from archaeology into a lookup, for teammates and tools alike.</li>
+          <li>Secrets that sit in plaintext .env files and chat messages only get rotated after they leak; an audit gives you the list before that.</li>
         </ul>
       </section>
 
@@ -192,7 +194,7 @@
             <p>Inspect any local repository&#x27;s entry points, docs, and biggest files before you let an agent use it.</p>
           </div>
         </div>
-        <div class="run-scope"><p class="section-note">The source for this edition is the Cloudflare blog post titled Introducing Search for Agents. Use its project link if it names one, or run this check on your own setup.</p></div><div class="run-scope"><h3>Or run it on your own repository</h3><pre class="output"><code>python3 inspect-repo.py /path/to/your/repo</code></pre></div>
+        <div class="run-scope"><p class="section-note">The source for this edition is the Cloudflare blog post titled Varlock is joining Cloudflare. Use its project link if it names one, or run this check on your own setup.</p></div><div class="run-scope"><h3>Or run it on your own repository</h3><pre class="output"><code>python3 inspect-repo.py /path/to/your/repo</code></pre></div>
         <div class="run-grid">
           <div class="run-step run-code">
             <h3>Copy snippet</h3>
@@ -235,14 +237,14 @@ print(&quot;Next: read the entry point and the tests before you run anything. Fi
           <div class="run-step">
             <h3>Open full example</h3>
             <p>The complete script, with the checks described above and a short explanation.</p>
-            <a class="run-link" href="/editions/2026-11-29/run/inspect-repo.py">inspect-repo.py<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            <a class="run-link" href="/editions/2026-12-03/run/inspect-repo.py">inspect-repo.py<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
             <p class="mono-note">Python 3.15.2 · no dependencies</p>
           </div>
           <div class="run-step">
             <h3>View source</h3>
             <p>The upstream item this edition is built on.</p>
-            <a class="run-link" href="https://blog.cloudflare.com/search-for-agents/">Cloudflare blog<svg class="icon icon-sm" aria-hidden="true"><use href="#i-external-link"/></svg></a>
-            <a class="run-link" href="/editions/2026-11-29/run/inspect-repo.py">View inspect-repo.py<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            <a class="run-link" href="https://blog.cloudflare.com/varlock-joins-cloudflare/">Cloudflare blog<svg class="icon icon-sm" aria-hidden="true"><use href="#i-external-link"/></svg></a>
+            <a class="run-link" href="/editions/2026-12-03/run/inspect-repo.py">View inspect-repo.py<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
           </div>
           <div class="run-step run-result">
             <h3>Check your result</h3>
@@ -268,11 +270,11 @@ Next: read the entry point and the tests before you run anything. File names are
 
       <section id="agent">
         <h2>Hand it to your agent</h2>
-        <p>This prompt points an agent at your local repository and asks it to map the entry points, the docs, and the biggest files, so you can compare what your repo contains against the pages your site actually serves — the pages a search agent would crawl and index. It reads and reports only. It stops before editing anything, because the whole point is to look before you flip a switch.</p>
+        <p>The agent will inspect your repository&#x27;s environment surface — the variable names and base URLs your setup defines, with values masked so nothing secret gets printed. It stops before editing anything, because step one of secrets hygiene is knowing what&#x27;s visible, not changing it.</p>
         <div class="agent-prompt">
           <h3>Agent prompt</h3>
           <p>Paste this into the coding agent you already use. It is written to inspect before editing and to stop at the approval boundary.</p>
-          <pre><code id="agent-prompt">You are auditing my setup for The Working Copy edition &quot;Cloudflare turns your whole site into an agent-readable index with one toggle&quot;. Work read-only until I approve changes. Read the source at https://blog.cloudflare.com/search-for-agents/, list every factual claim in the article, and check each one against that source. Report any claim the source does not support and any concrete step the article asks me to take. Do not print API keys, tokens, or credential-bearing URLs. Propose the smallest correction and wait for my approval before editing.</code></pre>
+          <pre><code id="agent-prompt">You are auditing my setup for The Working Copy edition &quot;Your .env.example is a rumor, and Cloudflare just bought the fix&quot;. Work read-only until I approve changes. Read the source at https://blog.cloudflare.com/varlock-joins-cloudflare/, list every factual claim in the article, and check each one against that source. Report any claim the source does not support and any concrete step the article asks me to take. Do not print API keys, tokens, or credential-bearing URLs. Propose the smallest correction and wait for my approval before editing.</code></pre>
           <button class="btn-orange" data-copy-target="agent-prompt">
             <svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"/></svg>
             <span>Copy agent prompt</span>
@@ -283,16 +285,17 @@ Next: read the entry point and the tests before you run anything. File names are
       <section id="watch">
         <h2>Also worth reading</h2>
         <ul class="watch-list">
-          <li><strong class="watch-title">Markdown for Agents</strong><span class="watch-detail">The precursor feature from the same post: Cloudflare converts HTML pages to Markdown on the fly for enabled zones, using content negotiation headers. Read it to understand the agent-readability philosophy Search for Agents extends.</span></li>
-          <li><strong class="watch-title">The Search for Agents announcement itself</strong><span class="watch-detail">Cloudflare&#x27;s post walks through how the index gets created, how the APIs surface on your domain, and how agents discover them. Worth reading before you toggle anything on a production zone.</span></li>
+          <li><strong class="watch-title">Varlock&#x27;s schema approach</strong><span class="watch-detail">The announcement details how .env.schema replaces .env.example and what structured validation of environment variables looks like in practice.</span></li>
+          <li><strong class="watch-title">Cloudflare Secrets Store integration</strong><span class="watch-detail">Cloudflare says Varlock&#x27;s approach is coming to its Secrets Store and the rest of its Developer Platform — worth tracking if you deploy there.</span></li>
+          <li><strong class="watch-title">Open standards for environment configuration</strong><span class="watch-detail">The acquisition announcement promises vendor-neutral open standards for protecting secrets across local development, production, and AI workflows; the standard, not the tool, is the thing to watch.</span></li>
         </ul>
       </section>
 
       <section id="sources">
         <h2>Sources</h2>
         <ul class="source-list source-list-inline">
-          <li><a href="https://blog.cloudflare.com/search-for-agents/">Introducing Search for Agents<svg class="icon icon-sm" aria-hidden="true"><use href="#i-external-link"/></svg></a></li>
-          <li><a href="/editions/2026-11-29/run/inspect-repo.py">The runnable example used in this article<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+          <li><a href="https://blog.cloudflare.com/varlock-joins-cloudflare/">Varlock is joining Cloudflare<svg class="icon icon-sm" aria-hidden="true"><use href="#i-external-link"/></svg></a></li>
+          <li><a href="/editions/2026-12-03/run/inspect-repo.py">The runnable example used in this article<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
         </ul>
       </section>
     </div>
@@ -316,8 +319,8 @@ Next: read the entry point and the tests before you run anything. File names are
           <p>Ideas you can run. A developer publication from Legacy AI.</p>
         </div>
       </div>
-      <p class="foot-links"><a href="/archive/">Archive</a><a href="/editions/2026-11-29/audio/2026-11-29-narration.md">Audio transcript</a><a href="https://legacyai.space">Legacy AI</a><a href="https://floydslabs.com">Floyd's Labs</a></p>
-      <p>Edition 012, 2026-11-29. The written article is authoritative.</p>
+      <p class="foot-links"><a href="/archive/">Archive</a><a href="/editions/2026-12-03/audio/2026-12-03-narration.md">Audio transcript</a><a href="https://legacyai.space">Legacy AI</a><a href="https://floydslabs.com">Floyd's Labs</a></p>
+      <p>Edition 013, 2026-12-03. The written article is authoritative.</p>
       <p>Audio edition narrated by Uncle Burt. Built locally; no external CDN.</p>
     </footer>
   </main>
@@ -337,7 +340,7 @@ Next: read the entry point and the tests before you run anything. File names are
         <svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"/></svg>
         <span>Copy agent prompt</span>
       </button>
-      <a class="btn-secondary" href="/editions/2026-11-29/run/inspect-repo.py">Open the full example<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      <a class="btn-secondary" href="/editions/2026-12-03/run/inspect-repo.py">Open the full example<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
     </section>
 
     <section class="about-card">

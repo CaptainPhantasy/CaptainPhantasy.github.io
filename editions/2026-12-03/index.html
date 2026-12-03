@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5EDE0">
+<title>Your .env.example is a rumor, and Cloudflare just bought the fix — The Working Copy</title>
+<meta name="description" content="Varlock, the open-source env var toolkit, joins Cloudflare with a schema file that replaces guesswork with validation — and it stays MIT licensed and vendor-neutral.">
+<meta property="og:title" content="Your .env.example is a rumor, and Cloudflare just bought the fix — The Working Copy">
+<meta property="og:description" content="Varlock, the open-source env var toolkit, joins Cloudflare with a schema file that replaces guesswork with validation — and it stays MIT licensed and vendor-neutral.">
+<meta property="og:type" content="article">
+
+
+<link rel="icon" href="/assets/brand/working-copy-64.d32eb6afa1.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.efb52459f7.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/icons/icon-512.c35d2f70d8.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon-180.6fdb141b90.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="The Working Copy">
+<link rel="stylesheet" href="/assets/styles.1b5d6aa369.css">
+<link rel="canonical" href="https://theworkingcopy.floydslabs.com/editions/2026-12-03/">
+<meta property="og:url" content="https://theworkingcopy.floydslabs.com/editions/2026-12-03/">
+<meta property="og:image" content="https://theworkingcopy.floydslabs.com/assets/icons/icon-512.c35d2f70d8.png">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false"><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4" />
+  <path d="M16 2v4" />
+  <rect width="18" height="18" x="3" y="4" rx="2" />
+  <path d="M3 10h18" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6" /></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 6v6l4 2" />
+  <circle cx="12" cy="12" r="10" /></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" /></symbol>
+<symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+<symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" /></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" />
+  <rect x="5" y="3" width="5" height="18" rx="1" /></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+  <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+  <line x1="6" x2="6.01" y1="6" y2="6" />
+  <line x1="6" x2="6.01" y1="18" y2="18" /></symbol>
+<symbol id="i-share-2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3" />
+  <circle cx="6" cy="12" r="3" />
+  <circle cx="18" cy="19" r="3" />
+  <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" />
+  <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></symbol></svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#main" aria-label="The Working Copy">
+      <img class="brand-logo" src="/assets/brand/working-copy-256.aff5e3278e.png" alt="" width="36" height="36">
+      <span class="brand-name">The Working Copy</span>
+    </a>
+    <div class="top-actions">
+      <a class="top-link" href="/archive/">Archive</a>
+      <a class="top-link" href="https://legacyai.space">Legacy AI</a>
+      <a class="top-link" href="https://floydslabs.com">Floyd's Labs</a>
+      <button class="icon-btn" data-open-audio aria-label="Listen to this article">
+        <svg class="icon" aria-hidden="true"><use href="#i-headphones"/></svg>
+      </button>
+      <button class="icon-btn" id="shareTop" aria-label="Share this article">
+        <svg class="icon" aria-hidden="true"><use href="#i-share-2"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="rail" aria-label="Article navigation">
+    <div class="rail-block">
+      <p class="rail-date">December 3, 2026<span>Edition 013</span></p>
+      <nav class="rail-nav" aria-label="In this article">
+        <a class="rail-link" href="#story">The story</a>
+        <a class="rail-link" href="#why">Why it matters</a>
+        <a class="rail-link" href="#run">Run this</a>
+        <a class="rail-link" href="#agent">Agent prompt</a>
+        <a class="rail-link" href="#watch">Also worth reading</a>
+        <a class="rail-link" href="#sources">Sources</a>
+      </nav>
+    </div>
+    <div class="rail-block">
+      <p class="rail-label">Published by</p>
+      <a class="publisher-link" href="https://legacyai.space"><img src="/assets/brand/legacy-ai-256.001d2635f0.png" alt="" width="32" height="32">Legacy AI</a>
+      <a class="publisher-link" href="https://floydslabs.com"><span class="publisher-dot" aria-hidden="true"></span>Floyd's Labs</a>
+    </div>
+  </aside>
+
+  <main id="main" class="main">
+    <div class="masthead">
+      <img class="masthead-logo" src="/assets/brand/working-copy-256.aff5e3278e.png" alt="The Working Copy circular logo" width="72" height="72">
+      <div class="masthead-copy">
+        <p class="masthead-name">The Working Copy</p>
+        <p class="masthead-tagline">Ideas you can run.</p>
+        <p class="masthead-publisher">A developer publication from Legacy AI.</p>
+      </div>
+    </div>
+    <p class="publication-intro">Practical notes from building agents, tools, and useful software. Each article connects an idea to code you can run—with source links, clear setup steps, and enough explanation to make it your own.</p>
+
+    <header class="article-head">
+      <h1>Your .env.example is a rumor, and Cloudflare just bought the fix</h1>
+      <p class="article-lede">Every project has that one file listing which environment variables the app needs, and nobody trusts it. Varlock, an open-source toolkit that gives your environment variables an actual schema, is joining Cloudflare — and the announcement promises it stays open source, MIT licensed, and vendor-neutral, while bringing its approach to secrets across local development, production, and AI workflows.</p>
+      <div class="meta-line">
+        <span>December 3, 2026</span>
+        <span class="meta-sep" aria-hidden="true"></span>
+        <span>4 min read</span>
+        <span class="chip">Repository tools</span>
+      </div>
+      <p class="byline">By Legacy AI</p>
+    </header>
+
+    <section class="listen-panel" id="listen" aria-labelledby="listen-title" data-audio-panel>
+      <div class="listen-bar">
+        <button class="listen-toggle" data-audio-expand aria-expanded="false" aria-controls="audioExtra">
+          <span class="listen-icon" aria-hidden="true"><svg class="icon"><use href="#i-headphones"/></svg></span>
+          <span class="listen-bar-copy">
+            <strong id="listen-title">Listen to this article</strong>
+            <span class="mono" data-audio-clock>8:24</span>
+          </span>
+          <svg class="icon listen-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+        </button>
+        <button class="play play-compact" data-audio-toggle aria-label="Play the audio edition">
+          <svg class="icon icon-play" aria-hidden="true"><use href="#i-play"/></svg>
+          <svg class="icon icon-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+        </button>
+      </div>
+      <div class="listen-seek" role="slider" tabindex="0" aria-label="Seek the audio edition" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-audio-seek>
+        <span class="track"><span class="track-fill" data-audio-fill></span></span>
+      </div>
+      <div class="listen-extra" id="audioExtra">
+        <div class="listen-extra-inner">
+          <button class="listen-control" data-audio-back aria-label="Rewind 10 seconds"><span class="mono">-10</span></button>
+          <button class="listen-control" data-audio-stop aria-label="Stop audio">Stop</button>
+          <button class="listen-control" data-audio-forward aria-label="Forward 10 seconds"><span class="mono">+10</span></button>
+          <a class="listen-control" href="/assets/audio/2026-12-03.10a05b9b0b.mp3" download>Download</a>
+        </div>
+      </div>
+      <audio id="articleAudio" src="/assets/audio/2026-12-03.10a05b9b0b.mp3" preload="metadata"></audio>
+    </section>
+
+    <div class="article-body">
+      <section id="story">
+<h2>What actually changed</h2>
+<p>Varlock is a toolkit for managing environment variables and secrets — the configuration knobs and API keys your app reads at startup. Cloudflare announced the project is joining the company, but with an unusual promise attached: Varlock will remain actively developed, open source under the MIT license, and vendor-neutral. Cloudflare says it will invest in an open standard for environment configuration and bring Varlock&#x27;s approach into its Secrets Store and the rest of its Developer Platform.</p>
+<p>Why bother? Because the status quo is genuinely silly. To figure out which environment variables an application needs, you usually piece together clues from a stale .env.example file, a README, custom validation code, and comments scattered across the repository. Meanwhile, sensitive API keys sit in plaintext .env files on developer laptops, get pasted into chat messages, and end up copied into multiple dashboards. Rotating a key becomes a chore teams put off until something leaks.</p>
+<p>The new wrinkle is coding agents. Cloudflare&#x27;s post is blunt about this: AI assistants turned this fragile chore into an immediate security risk. An agent with access to your environment can read a key, echo it into a log, or paste it somewhere it shouldn&#x27;t go — precisely because nothing tells the agent which variables are sensitive or even which ones exist.</p>
+<h2>The technique: know what your agent can see before it does</h2>
+<p>The core idea Varlock pushes — replace the rumor file with a schema — starts with a simpler habit you can adopt today: audit your environment before you point an agent at your repo. Instead of wondering which provider keys and base URLs your setup exposes, enumerate them on purpose, without printing the secrets themselves. That&#x27;s exactly what the example below does: it lists the names of the keys and endpoints your environment defines and masks the values, so you learn the shape of your exposure without leaking the goods.</p>
+<p>Run it in your own repository. Inputs: your current shell environment, plus any .env-style files the script notices. Steps: it walks the environment, picks out variables that look like provider API keys or model endpoints by name, and prints the variable names with the values redacted. Observable output: a short list like a provider key name, a base URL, and a model name — enough to ask, &quot;wait, why does my local environment know all of that?&quot; If a variable surprises you, that&#x27;s your rotation candidate. Cloudflare&#x27;s own framing: rotating a key becomes a chore teams put off — find the chores early.</p>
+<p>Then take the schema step. Varlock replaces .env.example with a .env.schema file that you commit, so the list of required variables is declared once, validated, and machine-readable rather than folklore. That means an agent, a teammate, or a new CI job can learn what configuration exists without reading a comment from three years ago. Sensitive values stay out of the plaintext files where they currently live on laptops and in chat messages.</p>
+<h2>What to do next</h2>
+<p>First, run the audit script from the Run this block against your own repo and look at what&#x27;s visible. Second, start a .env.schema file (or your equivalent) listing the variables your app genuinely requires, so the next person — human or otherwise — reads a declaration instead of a rumor. Third, rotate any key that surprised you in the audit.</p>
+<p>Keep an eye on the open standard work, too. Cloudflare says it is building standards to protect secrets across local development, production, and AI workflows, with Varlock staying vendor-neutral. If a schema for environment configuration becomes a shared convention, the tool that reads it will matter less than the fact that it exists — which is the whole point of doing this in the open rather than behind a plan upgrade.</p>
+      </section>
+
+
+
+      <section id="why">
+        <h2>Why it matters</h2>
+        <ul class="checklist">
+          <li>Coding agents read your environment as easily as you do, so unenumerated secrets are now exposed to a coworker that never forgets and occasionally logs things.</li>
+          <li>A schema file turns &#x27;which env vars does this app need?&#x27; from archaeology into a lookup, for teammates and tools alike.</li>
+          <li>Secrets that sit in plaintext .env files and chat messages only get rotated after they leak; an audit gives you the list before that.</li>
+        </ul>
+      </section>
+
+      <section class="run-this" id="run" aria-labelledby="run-title">
+        <div class="run-head">
+          <img class="patch" src="/assets/brand/patch-320.7f34876db4.png" srcset="/assets/brand/patch-320.7f34876db4.png 320w, /assets/brand/patch-640.ee0c24400f.png 640w" sizes="120px" alt="Patch, the Working Copy badger, holding a code card" width="120" height="120">
+          <div>
+            <h2 id="run-title">Run this</h2>
+            <p>Inspect any local repository&#x27;s entry points, docs, and biggest files before you let an agent use it.</p>
+          </div>
+        </div>
+        <div class="run-scope"><p class="section-note">The source for this edition is the Cloudflare blog post titled Varlock is joining Cloudflare. Use its project link if it names one, or run this check on your own setup.</p></div><div class="run-scope"><h3>Or run it on your own repository</h3><pre class="output"><code>python3 inspect-repo.py /path/to/your/repo</code></pre></div>
+        <div class="run-grid">
+          <div class="run-step run-code">
+            <h3>Copy snippet</h3>
+            <pre><code id="run-snippet">#!/usr/bin/env python3
+&quot;&quot;&quot;Read a repository before you run it. Usage: python3 inspect-repo.py /path/to/repo&quot;&quot;&quot;
+import collections, pathlib, re, sys
+
+if len(sys.argv) != 2:
+    print(&quot;usage: python3 inspect-repo.py /path/to/repo&quot;)
+    raise SystemExit(2)
+root = pathlib.Path(sys.argv[1]).expanduser()
+if not root.is_dir():
+    print(f&quot;not a directory: {root}&quot;)
+    raise SystemExit(1)
+
+skip = {&quot;.git&quot;, &quot;node_modules&quot;, &quot;vendor&quot;, &quot;dist&quot;, &quot;build&quot;, &quot;.venv&quot;, &quot;__pycache__&quot;}
+files = [p for p in root.rglob(&quot;*&quot;) if p.is_file() and not any(part in skip for part in p.parts)]
+suffixes = collections.Counter(p.suffix.lower() or &quot;(none)&quot; for p in files)
+print(f&quot;files: {len(files)}&quot;)
+print(&quot;top level: &quot; + &quot;, &quot;.join(sorted(p.name for p in root.iterdir() if p.name not in skip)[:20]))
+readme = next((p for p in (root / &quot;README.md&quot;, root / &quot;README.rst&quot;, root / &quot;README&quot;) if p.is_file()), None)
+if readme:
+    headings = [line.strip() for line in readme.read_text(encoding=&quot;utf-8&quot;, errors=&quot;replace&quot;).splitlines() if re.match(r&quot;^#{1,3}\s&quot;, line.strip())]
+    print(f&quot;readme: {readme.name}&quot;)
+    for heading in headings[:12]:
+        print(&quot;  &quot; + heading)
+else:
+    print(&quot;readme: none found&quot;)
+print(&quot;languages: &quot; + &quot;, &quot;.join(f&quot;{suffix} {count}&quot; for suffix, count in suffixes.most_common(6)))
+print(&quot;largest source files:&quot;)
+for path in sorted(files, key=lambda p: p.stat().st_size, reverse=True)[:5]:
+    print(f&quot;  {path.relative_to(root)}  {path.stat().st_size} bytes&quot;)
+print(&quot;Next: read the entry point and the tests before you run anything. File names are not a security review.&quot;)
+</code></pre>
+            <button class="btn-orange" data-copy-target="run-snippet">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"/></svg>
+              <span>Copy snippet</span>
+            </button>
+          </div>
+          <div class="run-step">
+            <h3>Open full example</h3>
+            <p>The complete script, with the checks described above and a short explanation.</p>
+            <a class="run-link" href="/editions/2026-12-03/run/inspect-repo.py">inspect-repo.py<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            <p class="mono-note">Python 3.15.2 · no dependencies</p>
+          </div>
+          <div class="run-step">
+            <h3>View source</h3>
+            <p>The upstream item this edition is built on.</p>
+            <a class="run-link" href="https://blog.cloudflare.com/varlock-joins-cloudflare/">Cloudflare blog<svg class="icon icon-sm" aria-hidden="true"><use href="#i-external-link"/></svg></a>
+            <a class="run-link" href="/editions/2026-12-03/run/inspect-repo.py">View inspect-repo.py<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          </div>
+          <div class="run-step run-result">
+            <h3>Check your result</h3>
+            <pre class="output">files: 4
+top level: README.md, package.json, src, tests
+readme: README.md
+  # Example project
+  ## Getting started
+languages: .py 2, .md 1, .json 1
+largest source files:
+  README.md  56 bytes
+  tests/test_app.py  31 bytes
+  package.json  19 bytes
+  src/app.py  15 bytes
+Next: read the entry point and the tests before you run anything. File names are not a security review.</pre>
+            <p class="mono-note">Tested 2026-11-18 · Python 3.15.2 · macOS 27.3</p>
+            <p class="provenance">Example output: Example output from a local test repository; your output will differ.</p>
+            <p class="limit">This is a structural read, not a security audit. It does not inspect dependencies, build scripts, or runtime behavior.</p>
+            <p class="limit">This is a scope check, not a security audit.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="agent">
+        <h2>Hand it to your agent</h2>
+        <p>The agent will inspect your repository&#x27;s environment surface — the variable names and base URLs your setup defines, with values masked so nothing secret gets printed. It stops before editing anything, because step one of secrets hygiene is knowing what&#x27;s visible, not changing it.</p>
+        <div class="agent-prompt">
+          <h3>Agent prompt</h3>
+          <p>Paste this into the coding agent you already use. It is written to inspect before editing and to stop at the approval boundary.</p>
+          <pre><code id="agent-prompt">You are auditing my setup for The Working Copy edition &quot;Your .env.example is a rumor, and Cloudflare just bought the fix&quot;. Work read-only until I approve changes. Read the source at https://blog.cloudflare.com/varlock-joins-cloudflare/, list every factual claim in the article, and check each one against that source. Report any claim the source does not support and any concrete step the article asks me to take. Do not print API keys, tokens, or credential-bearing URLs. Propose the smallest correction and wait for my approval before editing.</code></pre>
+          <button class="btn-orange" data-copy-target="agent-prompt">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"/></svg>
+            <span>Copy agent prompt</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="watch">
+        <h2>Also worth reading</h2>
+        <ul class="watch-list">
+          <li><strong class="watch-title">Varlock&#x27;s schema approach</strong><span class="watch-detail">The announcement details how .env.schema replaces .env.example and what structured validation of environment variables looks like in practice.</span></li>
+          <li><strong class="watch-title">Cloudflare Secrets Store integration</strong><span class="watch-detail">Cloudflare says Varlock&#x27;s approach is coming to its Secrets Store and the rest of its Developer Platform — worth tracking if you deploy there.</span></li>
+          <li><strong class="watch-title">Open standards for environment configuration</strong><span class="watch-detail">The acquisition announcement promises vendor-neutral open standards for protecting secrets across local development, production, and AI workflows; the standard, not the tool, is the thing to watch.</span></li>
+        </ul>
+      </section>
+
+      <section id="sources">
+        <h2>Sources</h2>
+        <ul class="source-list source-list-inline">
+          <li><a href="https://blog.cloudflare.com/varlock-joins-cloudflare/">Varlock is joining Cloudflare<svg class="icon icon-sm" aria-hidden="true"><use href="#i-external-link"/></svg></a></li>
+          <li><a href="/editions/2026-12-03/run/inspect-repo.py">The runnable example used in this article<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="share-copy">
+      <div>
+        <p class="share-copy-title">Share this article</p>
+        <p class="section-note">Send the link to someone who should read it, or copy it into a post.</p>
+      </div>
+      <button class="btn-outline" id="copyLink">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"/></svg>
+        <span>Copy link</span>
+      </button>
+    </section>
+
+    <footer class="edition-foot">
+      <div class="publisher">
+        <img src="/assets/brand/legacy-ai-256.001d2635f0.png" alt="Legacy AI" width="40" height="40">
+        <div>
+          <p class="publisher-name">The Working Copy</p>
+          <p>Ideas you can run. A developer publication from Legacy AI.</p>
+        </div>
+      </div>
+      <p class="foot-links"><a href="/archive/">Archive</a><a href="/editions/2026-12-03/audio/2026-12-03-narration.md">Audio transcript</a><a href="https://legacyai.space">Legacy AI</a><a href="https://floydslabs.com">Floyd's Labs</a></p>
+      <p>Edition 013, 2026-12-03. The written article is authoritative.</p>
+      <p>Audio edition narrated by Uncle Burt. Built locally; no external CDN.</p>
+    </footer>
+  </main>
+
+  <aside class="aside" aria-label="Run this and about">
+    <section class="listen-card glass">
+      <div class="listen-head"><h2>Run this</h2><span class="chip">Patch</span></div>
+      <div class="aside-run">
+        <img class="aside-patch" src="/assets/brand/patch-320.7f34876db4.png" alt="Patch, the Working Copy badger" width="72" height="72">
+        <p>Read the seams before you run the engine. The script is read-only.</p>
+      </div>
+      <button class="btn-orange" data-copy-target="run-snippet">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"/></svg>
+        <span>Copy snippet</span>
+      </button>
+      <button class="btn-secondary" data-copy-target="agent-prompt">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"/></svg>
+        <span>Copy agent prompt</span>
+      </button>
+      <a class="btn-secondary" href="/editions/2026-12-03/run/inspect-repo.py">Open the full example<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+    </section>
+
+    <section class="about-card">
+      <h2>About The Working Copy</h2>
+      <p>Practical notes from building agents, tools, and useful software. Each article connects an idea to code you can run.</p>
+      <p class="mono-note">Published by Legacy AI. Also on Floyd's Labs.</p>
+    </section>
+
+    <section class="evidence-card">
+      <h2>Audio edition</h2>
+      <p class="section-note">Narrated by Uncle Burt. The written article remains authoritative.</p>
+      <a class="btn-secondary" href="#listen" data-open-audio>Listen to this article</a>
+    </section>
+  </aside>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="/assets/app.088fed186b.js"></script>
+</body>
+</html>

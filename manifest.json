@@ -4,6 +4,14 @@
   "publisher": "Legacy AI",
   "editions": [
     {
+      "slug": "2026-12-04",
+      "date": "2026-12-04",
+      "title": "LoRA fine-tuning is just linear algebra wearing a lab coat",
+      "excerpt": "Before you burn GPU hours teaching a model your house style, run one read-only script over your training data and catch the broken lines.",
+      "duration": "8:05",
+      "url": "/editions/2026-12-04/"
+    },
+    {
       "slug": "2026-12-03",
       "date": "2026-12-03",
       "title": "Your .env.example is a rumor, and Cloudflare just bought the fix",

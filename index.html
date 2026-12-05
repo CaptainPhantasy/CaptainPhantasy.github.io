@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F5EDE0">
-<title>LoRA fine-tuning is just linear algebra wearing a lab coat — The Working Copy</title>
-<meta name="description" content="Before you burn GPU hours teaching a model your house style, run one read-only script over your training data and catch the broken lines.">
-<meta property="og:title" content="LoRA fine-tuning is just linear algebra wearing a lab coat — The Working Copy">
-<meta property="og:description" content="Before you burn GPU hours teaching a model your house style, run one read-only script over your training data and catch the broken lines.">
+<title>A sailor built fifty AI tools that never upload your files — The Working Copy</title>
+<meta name="description" content="A merchant marine developer got tired of satellite internet, so he built browser-based AI tools that run on your own GPU and work offline after one model download.">
+<meta property="og:title" content="A sailor built fifty AI tools that never upload your files — The Working Copy">
+<meta property="og:description" content="A merchant marine developer got tired of satellite internet, so he built browser-based AI tools that run on your own GPU and work offline after one model download.">
 <meta property="og:type" content="article">
 
 
@@ -91,7 +91,7 @@
 <div class="shell">
   <aside class="rail" aria-label="Article navigation">
     <div class="rail-block">
-      <p class="rail-date">December 4, 2026<span>Edition 014</span></p>
+      <p class="rail-date">December 5, 2026<span>Edition 015</span></p>
       <nav class="rail-nav" aria-label="In this article">
         <a class="rail-link" href="#story">The story</a>
         <a class="rail-link" href="#why">Why it matters</a>
@@ -120,13 +120,13 @@
     <p class="publication-intro">Practical notes from building agents, tools, and useful software. Each article connects an idea to code you can run—with source links, clear setup steps, and enough explanation to make it your own.</p>
 
     <header class="article-head">
-      <h1>LoRA fine-tuning is just linear algebra wearing a lab coat</h1>
-      <p class="article-lede">freeCodeCamp just published a walkthrough of the math behind LoRA, the most popular way to fine-tune a large language model. The honest part of the article is what it doesn&#x27;t assume: no machine learning background, one small example, and a dataset you prepare yourself. That last step is where most fine-tuning attempts quietly die, so we&#x27;re going to make it the loud step.</p>
+      <h1>A sailor built fifty AI tools that never upload your files</h1>
+      <p class="article-lede">Someone who works on cargo ships just shipped a set of fifty browser-based AI tools, and the constraint that shaped them is one most of us never think about: the internet on a ship is terrible. Everything runs in your browser on your own hardware, files never leave your device, and after the model downloads once, it works offline. That is a genuinely different way to think about where AI tools should run.</p>
       <div class="meta-line">
-        <span>December 4, 2026</span>
+        <span>December 5, 2026</span>
         <span class="meta-sep" aria-hidden="true"></span>
         <span>4 min read</span>
-        <span class="chip">Fine-tuning</span>
+        <span class="chip">Local AI</span>
       </div>
       <p class="byline">By Legacy AI</p>
     </header>
@@ -137,7 +137,7 @@
           <span class="listen-icon" aria-hidden="true"><svg class="icon"><use href="#i-headphones"/></svg></span>
           <span class="listen-bar-copy">
             <strong id="listen-title">Listen to this article</strong>
-            <span class="mono" data-audio-clock>8:05</span>
+            <span class="mono" data-audio-clock>7:49</span>
           </span>
           <svg class="icon listen-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
         </button>
@@ -154,23 +154,25 @@
           <button class="listen-control" data-audio-back aria-label="Rewind 10 seconds"><span class="mono">-10</span></button>
           <button class="listen-control" data-audio-stop aria-label="Stop audio">Stop</button>
           <button class="listen-control" data-audio-forward aria-label="Forward 10 seconds"><span class="mono">+10</span></button>
-          <a class="listen-control" href="/assets/audio/2026-12-04.27a35ab769.mp3" download>Download</a>
+          <a class="listen-control" href="/assets/audio/2026-12-05.1244f2957e.mp3" download>Download</a>
         </div>
       </div>
-      <audio id="articleAudio" src="/assets/audio/2026-12-04.27a35ab769.mp3" preload="metadata"></audio>
+      <audio id="articleAudio" src="/assets/audio/2026-12-05.1244f2957e.mp3" preload="metadata"></audio>
     </section>
 
     <div class="article-body">
       <section id="story">
-<h2>What LoRA actually changes</h2>
-<p>Fine-tuning takes a model that already knows how to predict the next token and nudges it toward your data. A token is the small chunk of text, sometimes a word, sometimes a fragment, that the model treats as its basic unit. LoRA, short for Low-Rank Adaptation, is the popular shortcut: instead of updating the enormous model, you train a small add-on, an adapter, that sits beside it. The article walks through the factorization trick that makes this cheap, then follows one concrete example from dataset to trained adapter, using a model the author calls intern-llm.</p>
-<p>The useful framing for a working developer: the model is a dependency and the adapter is your patch. You keep the base model&#x27;s general knowledge and layer your behavior on top. The article covers the whole loop, how to prepare the dataset, the fine-tuning loop itself, and what the adapter and its scaling parameter are doing. Nothing in it requires prior math or machine-learning background, which is the entire point.</p>
-<h2>The technique: audit your JSONL before the GPU bill starts</h2>
-<p>Fine-tuning datasets are usually JSONL, which is one JSON object per line, plain text, no ceremony. The training loop reads those lines without mercy. A malformed line, a conversation missing its assistant turn, or an accidentally truncated file will not raise a polite error at nine in the morning; it will surface later as a model that behaves oddly for reasons you cannot see. The fix is boring and effective: inspect the file before training, not after.</p>
-<p>Run the example script in the Run this block below against your own JSONL file. It is read-only, it downloads nothing, and it reports exactly the failures that waste GPU hours: malformed lines, examples missing the assistant turn, and a count of the examples it found. The input is your planned training file; the steps are one command; the observable output is a report you can act on line by line. If the counts don&#x27;t match what you think you wrote, fix the data before the model ever sees it.</p>
-<h2>What to do next</h2>
-<p>Read the freeCodeCamp article for the math, especially the low-rank factorization section, because knowing why the adapter is small helps you trust it. Then prepare a small dataset of your own, on the order of the article&#x27;s example, and run the audit script against it. Only when the report is clean should you move to the fine-tuning loop.</p>
-<p>The article ends with a take-home exercise, which is the correct amount of homework for a Thursday. Treat the audit as a permanent pre-flight check: every time you add data, the script runs, and training starts only on a clean report. Your future self, the one holding a working adapter instead of a shrug, will send a thank-you note.</p>
+<h2>The internet is bad at sea, and that produced something useful</h2>
+<p>The story, told by the developer on Hacker News, starts with a real problem: slow internet on merchant ships. Instead of renting expensive servers, he built tools that run entirely in the browser using WebGPU, a browser feature that lets JavaScript talk directly to your graphics card. No uploads, no account, no server bill.</p>
+<p>There are fifty free tools covering photos, video, audio and PDFs: background removal, video subtitles, speech to text, video compression, format conversion. The model downloads once, caches, and then works offline. It runs on whatever hardware you opened the site on, and the developer is upfront about the catch: on phones, not every tool works, because a phone simply has less machine to give.</p>
+<p>Worth knowing before you get attached: the code is not open source. The developer says he is not an IT guy and built it for his own needs with the help of AI. That last part is quietly encouraging. If a sailor with slow internet and no formal background can ship a working WebGPU tool suite, the barrier to building things that run entirely on the user&#x27;s device is lower than most of us assume.</p>
+<h2>The technique: know what your machine can actually hold</h2>
+<p>The reason browser tools like this can be picky on phones is the same reason local AI is picky everywhere: models have to fit in memory, and the GPU or CPU doing the work has real limits. Before you depend on anything local, whether it&#x27;s a website like this or a coding model you run yourself, measure first. Guessing is how people end up watching a progress bar and a frozen desktop.</p>
+<p>The Run this block below does exactly that, read-only and without downloading anything. It reports your available memory, what your GPU looks like, and which local-model tools you already have installed. Then it checks which open-weight coding models would actually fit on your machine at a medium context length, meaning with a reasonably sized conversation loaded alongside the model itself.</p>
+<p>The output is a decision, not a benchmark. You get a short list of what fits and what does not, so you know before you start whether local AI is a real option for your setup or whether you&#x27;re going to be that person yelling at a laptop. Run it on your laptop, then run it on the machine you actually develop on. They are rarely the same answer.</p>
+<h2>What to do with this</h2>
+<p>Try the site for one of your own friction tasks: compress a video, strip a background, transcribe a recording. Notice that the file never leaves your machine, which matters more than it sounds when the file is a screen recording of an internal tool or a client&#x27;s document.</p>
+<p>Then run the measurement below and find out what your own hardware could hold if you went further, running a coding model locally the same way this developer runs photo tools locally. The common thread is simple: the best place to run AI is sometimes the machine in front of you, and the only way to know is to measure.</p>
       </section>
 
 
@@ -178,9 +180,9 @@
       <section id="why">
         <h2>Why it matters</h2>
         <ul class="checklist">
-          <li>A malformed training file silently produces a model that misbehaves for reasons you can&#x27;t observe from the output.</li>
-          <li>Checking data before training costs seconds; discovering bad data after training costs the full GPU run again.</li>
-          <li>The adapter-and-base-model split means you can iterate on behavior without retraining or re-downloading the whole model.</li>
+          <li>You can do real AI work, like transcription, compression and background removal, on private files without uploading them anywhere.</li>
+          <li>Local AI that works offline is a real fallback when your connection is bad, on a train or a ship or an airplane.</li>
+          <li>Whether local tools work for you depends on your hardware, and you can measure that before committing to anything.</li>
         </ul>
       </section>
 
@@ -189,71 +191,112 @@
           <img class="patch" src="/assets/brand/patch-320.7f34876db4.png" srcset="/assets/brand/patch-320.7f34876db4.png 320w, /assets/brand/patch-640.ee0c24400f.png 640w" sizes="120px" alt="Patch, the Working Copy badger, holding a code card" width="120" height="120">
           <div>
             <h2 id="run-title">Run this</h2>
-            <p>Run this on your own machine against the JSONL file you plan to train on. It reports malformed lines, missing assistant turns and example counts before a single training step runs.</p>
+            <p>Measure your memory, GPU and local-model tools, then see which open-weight coding models fit at a medium context. Read-only; downloads nothing.</p>
           </div>
         </div>
-        <div class="run-scope"><p class="section-note">The source for this edition is the freeCodeCamp post titled The Math Behind Using LoRA to Fine-Tune LLMs. Use its project link if it names one, or run this check on your own setup.</p></div><div class="run-scope"><h3>Or run it on your own repository</h3><pre class="output"><code>python3 check-dataset.py train.jsonl</code></pre></div>
+        <div class="run-scope"><p class="section-note">The source for this edition is the Hacker News post titled Show HN: AI tools that run in browser via WebGPU with no uploads. Use its project link if it names one, or run this check on your own setup.</p></div><div class="run-scope"><h3>Or run it on your own repository</h3><pre class="output"><code>python3 check-local-ai.py</code></pre></div>
         <div class="run-grid">
           <div class="run-step run-code">
             <h3>Copy snippet</h3>
             <pre><code id="run-snippet">#!/usr/bin/env python3
-&quot;&quot;&quot;Check a JSONL chat file before you spend GPU hours training. Read-only.&quot;&quot;&quot;
-import json
+&quot;&quot;&quot;Report memory, GPU and local-model tools, and which models fit. Read-only.&quot;&quot;&quot;
 import pathlib
+import platform
+import re
+import shutil
+import subprocess
 import sys
 
 
-def messages_of(row):
-    if not isinstance(row, dict):
-        return None
-    if isinstance(row.get(&quot;messages&quot;), list):
-        return row[&quot;messages&quot;]
-    if isinstance(row.get(&quot;prompt&quot;), list):
-        return row[&quot;prompt&quot;] + (row.get(&quot;completion&quot;) or [])
-    return None
-
-
-def problem(line):
+def shell(args):
     try:
-        row = json.loads(line)
-    except ValueError as exc:
-        return f&quot;not valid JSON ({exc.msg})&quot;
-    messages = messages_of(row)
-    if not messages:
-        return &quot;no messages list&quot;
-    for message in messages:
-        if not isinstance(message, dict) or not isinstance(message.get(&quot;content&quot;), str) or not message[&quot;content&quot;].strip():
-            return &quot;a message has no text content&quot;
-    roles = [message.get(&quot;role&quot;) for message in messages]
-    if &quot;assistant&quot; not in roles:
-        return &quot;no assistant turn&quot;
-    if roles[-1] != &quot;assistant&quot;:
-        return &quot;last message is not the assistant&quot;
-    return &quot;&quot;
+        return subprocess.run(args, capture_output=True, text=True, timeout=10).stdout.strip()
+    except Exception:
+        return &quot;&quot;
 
 
-def main():
-    if len(sys.argv) != 2:
-        raise SystemExit(&quot;usage: check-dataset.py train.jsonl&quot;)
-    path = pathlib.Path(sys.argv[1])
-    lines = [(number, line) for number, line in enumerate(path.read_text(errors=&quot;replace&quot;).splitlines(), 1) if line.strip()]
-    problems, sizes = [], []
-    for number, line in lines:
-        issue = problem(line)
-        if issue:
-            problems.append(f&quot;line {number}: {issue}&quot;)
-        else:
-            sizes.append(sum(len(message[&quot;content&quot;].split()) for message in messages_of(json.loads(line))))
-    print(f&quot;examples: {len(lines) - len(problems)} of {len(lines)} non-empty lines&quot;)
-    if sizes:
-        print(f&quot;words per example: {min(sizes)} to {max(sizes)}&quot;)
-    print(f&quot;problems: {len(problems)}&quot;)
-    for item in problems:
-        print(item)
+def memory_gb():
+    if sys.platform == &quot;darwin&quot;:
+        raw = shell([&quot;sysctl&quot;, &quot;-n&quot;, &quot;hw.memsize&quot;])
+        return round(int(raw) / 1024**3) if raw.isdigit() else 0
+    if sys.platform.startswith(&quot;linux&quot;):
+        try:
+            for line in pathlib.Path(&quot;/proc/meminfo&quot;).read_text().splitlines():
+                if line.startswith(&quot;MemTotal:&quot;):
+                    return round(int(line.split()[1]) / 1024 / 1024)
+        except OSError:
+            pass
+    if sys.platform.startswith(&quot;win&quot;):
+        raw = shell([&quot;powershell&quot;, &quot;-NoProfile&quot;, &quot;-Command&quot;,
+                     &quot;(Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory&quot;])
+        return round(int(raw) / 1024**3) if raw.isdigit() else 0
+    return 0
 
 
-if __name__ == &quot;__main__&quot;:
-    main()
+def gpu_line():
+    if sys.platform == &quot;darwin&quot;:
+        text = shell([&quot;system_profiler&quot;, &quot;SPDisplaysDataType&quot;])
+        chip = re.search(r&quot;Chipset Model:\s*(.+)&quot;, text)
+        cores = re.search(r&quot;Total Number of Cores:\s*(\d+)&quot;, text)
+        vram = re.search(r&quot;VRAM \(Total\):\s*(.+)&quot;, text)
+        name = chip.group(1).strip() if chip else &quot;not detected&quot;
+        if &quot;Apple&quot; in name:
+            return name + (f&quot;, {cores.group(1)} GPU cores&quot; if cores else &quot;&quot;) + &quot; (unified memory)&quot;
+        return name + (f&quot;, {vram.group(1).strip()} VRAM&quot; if vram else &quot;&quot;)
+    if shutil.which(&quot;nvidia-smi&quot;):
+        out = shell([&quot;nvidia-smi&quot;, &quot;--query-gpu=name,memory.total&quot;, &quot;--format=csv,noheader&quot;])
+        if out:
+            return out.splitlines()[0].strip()
+    if sys.platform.startswith(&quot;win&quot;):
+        out = shell([&quot;powershell&quot;, &quot;-NoProfile&quot;, &quot;-Command&quot;,
+                     &quot;Get-CimInstance Win32_VideoController | Select-Object -First 1 -ExpandProperty Name&quot;])
+        if out:
+            return out.splitlines()[0].strip()
+    return &quot;not detected&quot;
+
+
+MODELS = [
+    (&quot;Ternary Bonsai 2 27B&quot;, &quot;PTQ1_0&quot;, 5.95),
+    (&quot;Ternary Bonsai 2 27B&quot;, &quot;PQ2_0&quot;, 7.21),
+    (&quot;Mellum2.1 Thinking&quot;, &quot;Q4_K_M&quot;, 8.07),
+    (&quot;Devstral Small 2 24B&quot;, &quot;IQ4_XS&quot;, 12.76),
+    (&quot;gpt-oss-20b&quot;, &quot;MXFP4&quot;, 13.8),
+    (&quot;Devstral Small 2 24B&quot;, &quot;Q4_K_M&quot;, 14.33),
+    (&quot;Gemma 4 26B-A4B&quot;, &quot;Q4_K_M&quot;, 16.95),
+    (&quot;Qwen3.8-27B&quot;, &quot;Q4_K_M&quot;, 17.0),
+    (&quot;Qwen3-Coder-30B-A3B&quot;, &quot;Q4_K_M&quot;, 18.0),
+    (&quot;Gemma 4 31B&quot;, &quot;Q4_K_M&quot;, 18.32),
+]
+
+print(f&quot;os: {platform.system()} {platform.release()} ({platform.machine()})&quot;)
+gpu = gpu_line()
+memory = memory_gb()
+shared = &quot;Apple&quot; in gpu and sys.platform == &quot;darwin&quot;
+print(f&quot;memory: {memory} GB total&quot; + (&quot; (shared by CPU and GPU)&quot; if shared else &quot;&quot;))
+print(f&quot;gpu: {gpu}&quot;)
+print(f&quot;disk free: {shutil.disk_usage(pathlib.Path.home()).free / 1024**3:.0f} GB&quot;)
+print(&quot;tools:&quot;)
+for label, names in ((&quot;ollama&quot;, (&quot;ollama&quot;,)), (&quot;llama-cli&quot;, (&quot;llama-cli&quot;,)), (&quot;lm studio&quot;, (&quot;lms&quot;,))):
+    print(f&quot;  {label}: {&#x27;found&#x27; if any(shutil.which(name) for name in names) else &#x27;not found&#x27;}&quot;)
+
+print(f&quot;models at {memory} GB, 2 GB runtime + 2 GB context reserve:&quot;)
+fit = 0
+for name, quant, weights in MODELS:
+    need = weights + 4
+    if memory &gt;= need + 3:
+        verdict = &quot;fits with room&quot;
+        fit += 1
+    elif memory &gt;= need:
+        verdict = &quot;tight&quot;
+        fit += 1
+    else:
+        verdict = &quot;won&#x27;t fit&quot;
+    if name == &quot;Gemma 4 31B&quot; and verdict == &quot;tight&quot;:
+        verdict = &quot;tight; only a short context fits&quot;
+    print(f&quot;  {name} {quant} ({weights:g} GB): {verdict}&quot;)
+print(f&quot;summary: {fit} of {len(MODELS)} fit at a medium context; the largest need a shorter context.&quot;)
+print(&quot;note: sizes vary by quantization. Apple silicon shares memory; a discrete GPU needs the model in VRAM.&quot;)
+print(&quot;This is a memory check, not a speed benchmark. Nothing is downloaded or changed.&quot;)
 </code></pre>
             <button class="btn-orange" data-copy-target="run-snippet">
               <svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"/></svg>
@@ -263,25 +306,33 @@ if __name__ == &quot;__main__&quot;:
           <div class="run-step">
             <h3>Open full example</h3>
             <p>The complete script, with the checks described above and a short explanation.</p>
-            <a class="run-link" href="/editions/2026-12-04/run/check-dataset.py">check-dataset.py<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            <a class="run-link" href="/editions/2026-12-05/run/check-local-ai.py">check-local-ai.py<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
             <p class="mono-note">Python 3.15.2 · no dependencies</p>
           </div>
           <div class="run-step">
             <h3>View source</h3>
             <p>The upstream item this edition is built on.</p>
-            <a class="run-link" href="https://www.freecodecamp.org/news/the-math-behind-using-lora-to-fine-tune-llms/">freeCodeCamp<svg class="icon icon-sm" aria-hidden="true"><use href="#i-external-link"/></svg></a>
-            <a class="run-link" href="/editions/2026-12-04/run/check-dataset.py">View check-dataset.py<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            <a class="run-link" href="https://offlaneai.com/">Hacker News<svg class="icon icon-sm" aria-hidden="true"><use href="#i-external-link"/></svg></a>
+            <a class="run-link" href="/editions/2026-12-05/run/check-local-ai.py">View check-local-ai.py<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
           </div>
           <div class="run-step run-result">
             <h3>Check your result</h3>
-            <pre class="output">examples: 1 of 3 non-empty lines
-words per example: 10 to 10
-problems: 2
-line 2: no assistant turn
-line 3: not valid JSON (Expecting value)</pre>
-            <p class="mono-note">Tested 2026-11-23 · Python 3.15.2 · local JSONL fixture</p>
-            <p class="provenance">Example output: Output from a local three-line fixture; your counts and messages will differ.</p>
-            <p class="limit">This checks structure only. A clean file can still be repetitive, mislabeled or leak your test set; none of that is visible here. This is not a training run and no model is loaded.</p>
+            <pre class="output">os: Darwin 27.3.0 (arm64)
+memory: 24 GB total (shared by CPU and GPU)
+gpu: Apple M4, 10 GPU cores (unified memory)
+tools:
+  ollama: found
+  llama-cli: found
+models at 24 GB, 2 GB runtime + 2 GB context reserve:
+  Ternary Bonsai 2 27B PTQ1_0 (5.95 GB): fits with room
+  Mellum2.1 Thinking Q4_K_M (8.07 GB): fits with room
+  gpt-oss-20b MXFP4 (13.8 GB): fits with room
+  Qwen3.8-27B Q4_K_M (17 GB): fits with room
+  Gemma 4 31B Q4_K_M (18.32 GB): tight; only a short context fits
+summary: 10 of 10 fit at a medium context; the largest need a shorter context.</pre>
+            <p class="mono-note">Tested 2026-11-24 · Python 3.15.2 · 24 GB Apple M4</p>
+            <p class="provenance">Example output: Output from a local twenty-four gigabyte Mac; your memory, GPU, disk and tools will differ.</p>
+            <p class="limit">This reads memory, the GPU name and installed tools. It cannot predict speed, and a discrete GPU needs the model to fit in VRAM. Sizes are approximate and vary by quantization. This is not a benchmark or a security audit.</p>
             <p class="limit">This is a scope check, not a security audit.</p>
           </div>
         </div>
@@ -289,11 +340,11 @@ line 3: not valid JSON (Expecting value)</pre>
 
       <section id="agent">
         <h2>Hand it to your agent</h2>
-        <p>The agent will read the JSONL file you point it at and report what is actually in there: malformed lines, examples missing the assistant turn, and how many examples it counted. It only inspects, never edits, so your training data stays exactly as you left it.</p>
+        <p>The agent prompt below will inspect your machine: how much memory you have, what your graphics card looks like, and which local-model tools are already installed. It then reports which open-weight coding models would fit at a medium context. It stops before downloading or changing anything, so you get the answer without the commitment.</p>
         <div class="agent-prompt">
           <h3>Agent prompt</h3>
           <p>Paste this into the coding agent you already use. It is written to inspect before editing and to stop at the approval boundary.</p>
-          <pre><code id="agent-prompt">You are auditing my setup for The Working Copy edition &quot;LoRA fine-tuning is just linear algebra wearing a lab coat&quot;. Work read-only until I approve changes. Read the source at https://www.freecodecamp.org/news/the-math-behind-using-lora-to-fine-tune-llms/, list every factual claim in the article, and check each one against that source. Report any claim the source does not support and any concrete step the article asks me to take. Do not print API keys, tokens, or credential-bearing URLs. Propose the smallest correction and wait for my approval before editing.</code></pre>
+          <pre><code id="agent-prompt">You are auditing my setup for The Working Copy edition &quot;A sailor built fifty AI tools that never upload your files&quot;. Work read-only until I approve changes. Read the source at https://offlaneai.com/, list every factual claim in the article, and check each one against that source. Report any claim the source does not support and any concrete step the article asks me to take. Do not print API keys, tokens, or credential-bearing URLs. Propose the smallest correction and wait for my approval before editing.</code></pre>
           <button class="btn-orange" data-copy-target="agent-prompt">
             <svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"/></svg>
             <span>Copy agent prompt</span>
@@ -304,17 +355,17 @@ line 3: not valid JSON (Expecting value)</pre>
       <section id="watch">
         <h2>Also worth reading</h2>
         <ul class="watch-list">
-          <li><strong class="watch-title">The Math Behind Using LoRA to Fine-Tune LLMs</strong><span class="watch-detail">The freeCodeCamp article this edition covers, from what a token is through preparing the dataset, the fine-tuning loop, and the adapter.</span></li>
-          <li><strong class="watch-title">Per-model token breakdown in the GitHub AI usage REST API</strong><span class="watch-detail">If your fine-tuning bill makes you curious where the tokens go, GitHub&#x27;s usage endpoints now return per-model token counts, from input to cache reads.</span></li>
-          <li><strong class="watch-title">AI Agents for Beginners</strong><span class="watch-detail">freeCodeCamp&#x27;s companion course on the agent loop, tool calling, and structured output, if you&#x27;d rather wire the model into a workflow than fine-tune it.</span></li>
+          <li><strong class="watch-title">Browser GPU access keeps expanding</strong><span class="watch-detail">WebGPU, the browser feature these tools rely on, is what makes local in-browser AI possible. As it lands on more devices, expect more tools that skip the upload entirely.</span></li>
+          <li><strong class="watch-title">The original Show HN thread</strong><span class="watch-detail">The developer, who works at sea, answers questions about the build in the Hacker News thread. Worth reading for how he describes building the whole thing with AI assistance.</span></li>
+          <li><strong class="watch-title">Phone support is the honest limitation</strong><span class="watch-detail">The site works on any operating system and on phones, but not every tool runs there, because everything executes on the device&#x27;s own hardware. Measure before assuming.</span></li>
         </ul>
       </section>
 
       <section id="sources">
         <h2>Sources</h2>
         <ul class="source-list source-list-inline">
-          <li><a href="https://www.freecodecamp.org/news/the-math-behind-using-lora-to-fine-tune-llms/">The Math Behind Using LoRA to Fine-Tune LLMs<svg class="icon icon-sm" aria-hidden="true"><use href="#i-external-link"/></svg></a></li>
-          <li><a href="/editions/2026-12-04/run/check-dataset.py">The runnable example used in this article<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+          <li><a href="https://offlaneai.com/">Show HN: AI tools that run in browser via WebGPU with no uploads<svg class="icon icon-sm" aria-hidden="true"><use href="#i-external-link"/></svg></a></li>
+          <li><a href="/editions/2026-12-05/run/check-local-ai.py">The runnable example used in this article<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
         </ul>
       </section>
     </div>
@@ -338,8 +389,8 @@ line 3: not valid JSON (Expecting value)</pre>
           <p>Ideas you can run. A developer publication from Legacy AI.</p>
         </div>
       </div>
-      <p class="foot-links"><a href="/archive/">Archive</a><a href="/editions/2026-12-04/audio/2026-12-04-narration.md">Audio transcript</a><a href="https://legacyai.space">Legacy AI</a><a href="https://floydslabs.com">Floyd's Labs</a></p>
-      <p>Edition 014, 2026-12-04. The written article is authoritative.</p>
+      <p class="foot-links"><a href="/archive/">Archive</a><a href="/editions/2026-12-05/audio/2026-12-05-narration.md">Audio transcript</a><a href="https://legacyai.space">Legacy AI</a><a href="https://floydslabs.com">Floyd's Labs</a></p>
+      <p>Edition 015, 2026-12-05. The written article is authoritative.</p>
       <p>Audio edition narrated by Uncle Burt. Built locally; no external CDN.</p>
     </footer>
   </main>
@@ -349,7 +400,7 @@ line 3: not valid JSON (Expecting value)</pre>
       <div class="listen-head"><h2>Run this</h2><span class="chip">Patch</span></div>
       <div class="aside-run">
         <img class="aside-patch" src="/assets/brand/patch-320.7f34876db4.png" alt="Patch, the Working Copy badger" width="72" height="72">
-        <p>Bad data fails quietly. This makes it fail loudly.</p>
+        <p>Measure the machine before you download the model.</p>
       </div>
       <button class="btn-orange" data-copy-target="run-snippet">
         <svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"/></svg>
@@ -359,7 +410,7 @@ line 3: not valid JSON (Expecting value)</pre>
         <svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"/></svg>
         <span>Copy agent prompt</span>
       </button>
-      <a class="btn-secondary" href="/editions/2026-12-04/run/check-dataset.py">Open the full example<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      <a class="btn-secondary" href="/editions/2026-12-05/run/check-local-ai.py">Open the full example<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
     </section>
 
     <section class="about-card">

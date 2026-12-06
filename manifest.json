@@ -4,6 +4,14 @@
   "publisher": "Legacy AI",
   "editions": [
     {
+      "slug": "2026-12-06",
+      "date": "2026-12-06",
+      "title": "GitHub is killing the token that never dies",
+      "excerpt": "Starting January 5, 2027, new GitHub Apps and OAuth apps get user tokens that expire after eight hours. If your app can't refresh, it breaks.",
+      "duration": "8:02",
+      "url": "/editions/2026-12-06/"
+    },
+    {
       "slug": "2026-12-05",
       "date": "2026-12-05",
       "title": "A sailor built fifty AI tools that never upload your files",

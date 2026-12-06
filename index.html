@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F5EDE0">
-<title>A sailor built fifty AI tools that never upload your files — The Working Copy</title>
-<meta name="description" content="A merchant marine developer got tired of satellite internet, so he built browser-based AI tools that run on your own GPU and work offline after one model download.">
-<meta property="og:title" content="A sailor built fifty AI tools that never upload your files — The Working Copy">
-<meta property="og:description" content="A merchant marine developer got tired of satellite internet, so he built browser-based AI tools that run on your own GPU and work offline after one model download.">
+<title>GitHub is killing the token that never dies — The Working Copy</title>
+<meta name="description" content="Starting January 5, 2027, new GitHub Apps and OAuth apps get user tokens that expire after eight hours. If your app can&#x27;t refresh, it breaks.">
+<meta property="og:title" content="GitHub is killing the token that never dies — The Working Copy">
+<meta property="og:description" content="Starting January 5, 2027, new GitHub Apps and OAuth apps get user tokens that expire after eight hours. If your app can&#x27;t refresh, it breaks.">
 <meta property="og:type" content="article">
 
 
@@ -91,7 +91,7 @@
 <div class="shell">
   <aside class="rail" aria-label="Article navigation">
     <div class="rail-block">
-      <p class="rail-date">December 5, 2026<span>Edition 015</span></p>
+      <p class="rail-date">December 6, 2026<span>Edition 016</span></p>
       <nav class="rail-nav" aria-label="In this article">
         <a class="rail-link" href="#story">The story</a>
         <a class="rail-link" href="#why">Why it matters</a>
@@ -120,13 +120,13 @@
     <p class="publication-intro">Practical notes from building agents, tools, and useful software. Each article connects an idea to code you can run—with source links, clear setup steps, and enough explanation to make it your own.</p>
 
     <header class="article-head">
-      <h1>A sailor built fifty AI tools that never upload your files</h1>
-      <p class="article-lede">Someone who works on cargo ships just shipped a set of fifty browser-based AI tools, and the constraint that shaped them is one most of us never think about: the internet on a ship is terrible. Everything runs in your browser on your own hardware, files never leave your device, and after the model downloads once, it works offline. That is a genuinely different way to think about where AI tools should run.</p>
+      <h1>GitHub is killing the token that never dies</h1>
+      <p class="article-lede">In January, GitHub quietly removes a checkbox you&#x27;ve probably never noticed: the one that lets a new app&#x27;s user tokens live forever. Every new GitHub App and OAuth app will instead issue access tokens that die after eight hours. If your app doesn&#x27;t know how to use a refresh token, it will work beautifully for eight hours and then mysteriously stop.</p>
       <div class="meta-line">
-        <span>December 5, 2026</span>
+        <span>December 6, 2026</span>
         <span class="meta-sep" aria-hidden="true"></span>
         <span>4 min read</span>
-        <span class="chip">Local AI</span>
+        <span class="chip">Developer tools</span>
       </div>
       <p class="byline">By Legacy AI</p>
     </header>
@@ -137,7 +137,7 @@
           <span class="listen-icon" aria-hidden="true"><svg class="icon"><use href="#i-headphones"/></svg></span>
           <span class="listen-bar-copy">
             <strong id="listen-title">Listen to this article</strong>
-            <span class="mono" data-audio-clock>7:49</span>
+            <span class="mono" data-audio-clock>8:02</span>
           </span>
           <svg class="icon listen-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
         </button>
@@ -154,25 +154,25 @@
           <button class="listen-control" data-audio-back aria-label="Rewind 10 seconds"><span class="mono">-10</span></button>
           <button class="listen-control" data-audio-stop aria-label="Stop audio">Stop</button>
           <button class="listen-control" data-audio-forward aria-label="Forward 10 seconds"><span class="mono">+10</span></button>
-          <a class="listen-control" href="/assets/audio/2026-12-05.1244f2957e.mp3" download>Download</a>
+          <a class="listen-control" href="/assets/audio/2026-12-06.b2aabc0413.mp3" download>Download</a>
         </div>
       </div>
-      <audio id="articleAudio" src="/assets/audio/2026-12-05.1244f2957e.mp3" preload="metadata"></audio>
+      <audio id="articleAudio" src="/assets/audio/2026-12-06.b2aabc0413.mp3" preload="metadata"></audio>
     </section>
 
     <div class="article-body">
       <section id="story">
-<h2>The internet is bad at sea, and that produced something useful</h2>
-<p>The story, told by the developer on Hacker News, starts with a real problem: slow internet on merchant ships. Instead of renting expensive servers, he built tools that run entirely in the browser using WebGPU, a browser feature that lets JavaScript talk directly to your graphics card. No uploads, no account, no server bill.</p>
-<p>There are fifty free tools covering photos, video, audio and PDFs: background removal, video subtitles, speech to text, video compression, format conversion. The model downloads once, caches, and then works offline. It runs on whatever hardware you opened the site on, and the developer is upfront about the catch: on phones, not every tool works, because a phone simply has less machine to give.</p>
-<p>Worth knowing before you get attached: the code is not open source. The developer says he is not an IT guy and built it for his own needs with the help of AI. That last part is quietly encouraging. If a sailor with slow internet and no formal background can ship a working WebGPU tool suite, the barrier to building things that run entirely on the user&#x27;s device is lower than most of us assume.</p>
-<h2>The technique: know what your machine can actually hold</h2>
-<p>The reason browser tools like this can be picky on phones is the same reason local AI is picky everywhere: models have to fit in memory, and the GPU or CPU doing the work has real limits. Before you depend on anything local, whether it&#x27;s a website like this or a coding model you run yourself, measure first. Guessing is how people end up watching a progress bar and a frozen desktop.</p>
-<p>The Run this block below does exactly that, read-only and without downloading anything. It reports your available memory, what your GPU looks like, and which local-model tools you already have installed. Then it checks which open-weight coding models would actually fit on your machine at a medium context length, meaning with a reasonably sized conversation loaded alongside the model itself.</p>
-<p>The output is a decision, not a benchmark. You get a short list of what fits and what does not, so you know before you start whether local AI is a real option for your setup or whether you&#x27;re going to be that person yelling at a laptop. Run it on your laptop, then run it on the machine you actually develop on. They are rarely the same answer.</p>
-<h2>What to do with this</h2>
-<p>Try the site for one of your own friction tasks: compress a video, strip a background, transcribe a recording. Notice that the file never leaves your machine, which matters more than it sounds when the file is a screen recording of an internal tool or a client&#x27;s document.</p>
-<p>Then run the measurement below and find out what your own hardware could hold if you went further, running a coding model locally the same way this developer runs photo tools locally. The common thread is simple: the best place to run AI is sometimes the machine in front of you, and the only way to know is to measure.</p>
+<h2>What actually changed</h2>
+<p>A GitHub App or OAuth app is a program you register with GitHub so it can act on a user&#x27;s behalf — think sign-in-with-GitHub buttons, CI tools, anything that asks &quot;authorize this app?&quot; After the user says yes, your app gets an access token: a string that proves it&#x27;s allowed to act as that user. Until now, you could register a new app and opt out of token expiration, which meant that token stayed valid until someone explicitly revoked it. Forever, in practice.</p>
+<p>The catch is that a non-expiring token is a gift that keeps on giving to whoever steals it. A leaked token in a log file, a screenshot, or a git history works indefinitely. Starting January 5, 2027, newly registered apps on GitHub.com and GHE.com can&#x27;t opt out at all: user access tokens expire after eight hours, and your app receives a refresh token alongside each access token. Tokens issued before then are unaffected — this only bites new registrations. So this weekend is a fine time to learn the flow before you need it.</p>
+<p>One detail worth repeating: expiring tokens were already the default for new apps. GitHub is removing the escape hatch, not flipping a default. If you&#x27;ve registered an app recently and never touched the setting, you may already be living in the expiring world without noticing.</p>
+<h2>The refresh dance</h2>
+<p>The flow is simple once you see it. Your app gets a short-lived access token and a refresh token. When the access token expires, your app sends the refresh token to GitHub and receives a fresh access token — no user sign-in required. The user&#x27;s experience never changes; your app just has to run this exchange quietly in the background. GitHub&#x27;s advice in the announcement is blunt: make sure your app or authentication SDK supports the refresh token flow before you register the new app. Not after. After is when you find out at hour eight.</p>
+<p>Here&#x27;s a worked way to find that out on purpose. Sign in with your app, note the time, and let a script keep calling the GitHub API with the access token. For eight hours, everything works. Then, at expiry, calls start failing — that&#x27;s the moment your refresh code needs to fire: send the refresh token, receive a new access token, retry the failed call. If your SDK does this automatically, the only observable difference is a slightly slower request at the eight-hour mark. If it doesn&#x27;t, the failure is your test result, and you&#x27;ve found the bug on a Tuesday instead of in production.</p>
+<p>The place this actually breaks is not the sign-in flow — that gets a fresh token every time. It&#x27;s the long-running job, the scheduled task, the background worker that authenticated once and assumed the token was eternal. Those are the code paths to walk through and check before January.</p>
+<h2>What to do before January</h2>
+<p>If you&#x27;re building something new and it talks to GitHub on a user&#x27;s behalf, two steps: pick an SDK that handles refresh tokens for you (GitHub&#x27;s announcement specifically says to confirm this), and test that your app survives past eight hours with a long-running job or scheduled task. GitHub&#x27;s docs on refreshing user access tokens cover the exact exchange, and the &quot;Expiring access tokens&quot; section of the OAuth apps authorization docs covers the rest.</p>
+<p>If your app was registered before the change, you have breathing room: existing tokens aren&#x27;t affected, and the change only applies to newly registered apps. But &quot;you can still opt out until January&quot; is not a migration plan — it&#x27;s a countdown. Confirm your SDK, walk your background jobs, and enjoy the fact that your future leaked tokens will now have a shelf life shorter than most office leftovers.</p>
       </section>
 
 
@@ -180,9 +180,9 @@
       <section id="why">
         <h2>Why it matters</h2>
         <ul class="checklist">
-          <li>You can do real AI work, like transcription, compression and background removal, on private files without uploading them anywhere.</li>
-          <li>Local AI that works offline is a real fallback when your connection is bad, on a train or a ship or an airplane.</li>
-          <li>Whether local tools work for you depends on your hardware, and you can measure that before committing to anything.</li>
+          <li>If you register a new GitHub App or OAuth app after January 5, 2027, your app must handle refresh tokens or it stops working eight hours after sign-in.</li>
+          <li>A leaked token that expires in eight hours is a bad afternoon; a leaked token that never expires is an incident report — this change shrinks the blast radius of credential mistakes.</li>
+          <li>Long-running jobs and scheduled scripts, not interactive logins, are where the eight-hour expiry will bite you first.</li>
         </ul>
       </section>
 
@@ -191,112 +191,41 @@
           <img class="patch" src="/assets/brand/patch-320.7f34876db4.png" srcset="/assets/brand/patch-320.7f34876db4.png 320w, /assets/brand/patch-640.ee0c24400f.png 640w" sizes="120px" alt="Patch, the Working Copy badger, holding a code card" width="120" height="120">
           <div>
             <h2 id="run-title">Run this</h2>
-            <p>Measure your memory, GPU and local-model tools, then see which open-weight coding models fit at a medium context. Read-only; downloads nothing.</p>
+            <p>Scan the workflow files in your own repository for lines that check a PR or a run with the GitHub CLI. Inspect the matching step before deciding whether to change it.</p>
           </div>
         </div>
-        <div class="run-scope"><p class="section-note">The source for this edition is the Hacker News post titled Show HN: AI tools that run in browser via WebGPU with no uploads. Use its project link if it names one, or run this check on your own setup.</p></div><div class="run-scope"><h3>Or run it on your own repository</h3><pre class="output"><code>python3 check-local-ai.py</code></pre></div>
+        <div class="run-scope"><p class="section-note">The source for this edition is the GitHub changelog post titled New GitHub Apps and OAuth apps require expiring user tokens. Use its project link if it names one, or run this check on your own setup.</p></div><div class="run-scope"><h3>Or run it on your own repository</h3><pre class="output"><code>python3 find-pr-checks.py /path/to/your/repo</code></pre></div>
         <div class="run-grid">
           <div class="run-step run-code">
             <h3>Copy snippet</h3>
             <pre><code id="run-snippet">#!/usr/bin/env python3
-&quot;&quot;&quot;Report memory, GPU and local-model tools, and which models fit. Read-only.&quot;&quot;&quot;
+&quot;&quot;&quot;List workflow lines that may be polling GitHub. Local, read-only; no CLI login.&quot;&quot;&quot;
+import argparse
 import pathlib
-import platform
 import re
-import shutil
-import subprocess
-import sys
+
+CHECK = re.compile(r&#x27;\bgh\s+(?:pr\s+(?:view|checks)|run\s+(?:view|watch))\b&#x27;)
 
 
-def shell(args):
-    try:
-        return subprocess.run(args, capture_output=True, text=True, timeout=10).stdout.strip()
-    except Exception:
-        return &quot;&quot;
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(&#x27;repository&#x27;, type=pathlib.Path)
+    root = parser.parse_args().repository.resolve(strict=True)
+    workflows = root / &#x27;.github&#x27; / &#x27;workflows&#x27;
+    hits = 0
+    for path in sorted(workflows.glob(&#x27;*&#x27;)):
+        if (path.suffix.lower() not in (&#x27;.yml&#x27;, &#x27;.yaml&#x27;) or not path.is_file() or
+                not path.resolve().is_relative_to(root) or path.stat().st_size &gt; 1_000_000):
+            continue
+        for number, line in enumerate(path.read_text(errors=&#x27;replace&#x27;).splitlines(), 1):
+            if not line.lstrip().startswith(&#x27;#&#x27;) and (match := CHECK.search(line)):
+                print(f&#x27;{path.relative_to(root)}:{number}: {match.group()}&#x27;)
+                hits += 1
+    print(f&#x27;candidate lines: {hits}&#x27;)
 
 
-def memory_gb():
-    if sys.platform == &quot;darwin&quot;:
-        raw = shell([&quot;sysctl&quot;, &quot;-n&quot;, &quot;hw.memsize&quot;])
-        return round(int(raw) / 1024**3) if raw.isdigit() else 0
-    if sys.platform.startswith(&quot;linux&quot;):
-        try:
-            for line in pathlib.Path(&quot;/proc/meminfo&quot;).read_text().splitlines():
-                if line.startswith(&quot;MemTotal:&quot;):
-                    return round(int(line.split()[1]) / 1024 / 1024)
-        except OSError:
-            pass
-    if sys.platform.startswith(&quot;win&quot;):
-        raw = shell([&quot;powershell&quot;, &quot;-NoProfile&quot;, &quot;-Command&quot;,
-                     &quot;(Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory&quot;])
-        return round(int(raw) / 1024**3) if raw.isdigit() else 0
-    return 0
-
-
-def gpu_line():
-    if sys.platform == &quot;darwin&quot;:
-        text = shell([&quot;system_profiler&quot;, &quot;SPDisplaysDataType&quot;])
-        chip = re.search(r&quot;Chipset Model:\s*(.+)&quot;, text)
-        cores = re.search(r&quot;Total Number of Cores:\s*(\d+)&quot;, text)
-        vram = re.search(r&quot;VRAM \(Total\):\s*(.+)&quot;, text)
-        name = chip.group(1).strip() if chip else &quot;not detected&quot;
-        if &quot;Apple&quot; in name:
-            return name + (f&quot;, {cores.group(1)} GPU cores&quot; if cores else &quot;&quot;) + &quot; (unified memory)&quot;
-        return name + (f&quot;, {vram.group(1).strip()} VRAM&quot; if vram else &quot;&quot;)
-    if shutil.which(&quot;nvidia-smi&quot;):
-        out = shell([&quot;nvidia-smi&quot;, &quot;--query-gpu=name,memory.total&quot;, &quot;--format=csv,noheader&quot;])
-        if out:
-            return out.splitlines()[0].strip()
-    if sys.platform.startswith(&quot;win&quot;):
-        out = shell([&quot;powershell&quot;, &quot;-NoProfile&quot;, &quot;-Command&quot;,
-                     &quot;Get-CimInstance Win32_VideoController | Select-Object -First 1 -ExpandProperty Name&quot;])
-        if out:
-            return out.splitlines()[0].strip()
-    return &quot;not detected&quot;
-
-
-MODELS = [
-    (&quot;Ternary Bonsai 2 27B&quot;, &quot;PTQ1_0&quot;, 5.95),
-    (&quot;Ternary Bonsai 2 27B&quot;, &quot;PQ2_0&quot;, 7.21),
-    (&quot;Mellum2.1 Thinking&quot;, &quot;Q4_K_M&quot;, 8.07),
-    (&quot;Devstral Small 2 24B&quot;, &quot;IQ4_XS&quot;, 12.76),
-    (&quot;gpt-oss-20b&quot;, &quot;MXFP4&quot;, 13.8),
-    (&quot;Devstral Small 2 24B&quot;, &quot;Q4_K_M&quot;, 14.33),
-    (&quot;Gemma 4 26B-A4B&quot;, &quot;Q4_K_M&quot;, 16.95),
-    (&quot;Qwen3.8-27B&quot;, &quot;Q4_K_M&quot;, 17.0),
-    (&quot;Qwen3-Coder-30B-A3B&quot;, &quot;Q4_K_M&quot;, 18.0),
-    (&quot;Gemma 4 31B&quot;, &quot;Q4_K_M&quot;, 18.32),
-]
-
-print(f&quot;os: {platform.system()} {platform.release()} ({platform.machine()})&quot;)
-gpu = gpu_line()
-memory = memory_gb()
-shared = &quot;Apple&quot; in gpu and sys.platform == &quot;darwin&quot;
-print(f&quot;memory: {memory} GB total&quot; + (&quot; (shared by CPU and GPU)&quot; if shared else &quot;&quot;))
-print(f&quot;gpu: {gpu}&quot;)
-print(f&quot;disk free: {shutil.disk_usage(pathlib.Path.home()).free / 1024**3:.0f} GB&quot;)
-print(&quot;tools:&quot;)
-for label, names in ((&quot;ollama&quot;, (&quot;ollama&quot;,)), (&quot;llama-cli&quot;, (&quot;llama-cli&quot;,)), (&quot;lm studio&quot;, (&quot;lms&quot;,))):
-    print(f&quot;  {label}: {&#x27;found&#x27; if any(shutil.which(name) for name in names) else &#x27;not found&#x27;}&quot;)
-
-print(f&quot;models at {memory} GB, 2 GB runtime + 2 GB context reserve:&quot;)
-fit = 0
-for name, quant, weights in MODELS:
-    need = weights + 4
-    if memory &gt;= need + 3:
-        verdict = &quot;fits with room&quot;
-        fit += 1
-    elif memory &gt;= need:
-        verdict = &quot;tight&quot;
-        fit += 1
-    else:
-        verdict = &quot;won&#x27;t fit&quot;
-    if name == &quot;Gemma 4 31B&quot; and verdict == &quot;tight&quot;:
-        verdict = &quot;tight; only a short context fits&quot;
-    print(f&quot;  {name} {quant} ({weights:g} GB): {verdict}&quot;)
-print(f&quot;summary: {fit} of {len(MODELS)} fit at a medium context; the largest need a shorter context.&quot;)
-print(&quot;note: sizes vary by quantization. Apple silicon shares memory; a discrete GPU needs the model in VRAM.&quot;)
-print(&quot;This is a memory check, not a speed benchmark. Nothing is downloaded or changed.&quot;)
+if __name__ == &#x27;__main__&#x27;:
+    main()
 </code></pre>
             <button class="btn-orange" data-copy-target="run-snippet">
               <svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"/></svg>
@@ -306,33 +235,22 @@ print(&quot;This is a memory check, not a speed benchmark. Nothing is downloaded
           <div class="run-step">
             <h3>Open full example</h3>
             <p>The complete script, with the checks described above and a short explanation.</p>
-            <a class="run-link" href="/editions/2026-12-05/run/check-local-ai.py">check-local-ai.py<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            <a class="run-link" href="/editions/2026-12-06/run/find-pr-checks.py">find-pr-checks.py<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
             <p class="mono-note">Python 3.15.2 · no dependencies</p>
           </div>
           <div class="run-step">
             <h3>View source</h3>
             <p>The upstream item this edition is built on.</p>
-            <a class="run-link" href="https://offlaneai.com/">Hacker News<svg class="icon icon-sm" aria-hidden="true"><use href="#i-external-link"/></svg></a>
-            <a class="run-link" href="/editions/2026-12-05/run/check-local-ai.py">View check-local-ai.py<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            <a class="run-link" href="https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/">GitHub changelog<svg class="icon icon-sm" aria-hidden="true"><use href="#i-external-link"/></svg></a>
+            <a class="run-link" href="/editions/2026-12-06/run/find-pr-checks.py">View find-pr-checks.py<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
           </div>
           <div class="run-step run-result">
             <h3>Check your result</h3>
-            <pre class="output">os: Darwin 27.3.0 (arm64)
-memory: 24 GB total (shared by CPU and GPU)
-gpu: Apple M4, 10 GPU cores (unified memory)
-tools:
-  ollama: found
-  llama-cli: found
-models at 24 GB, 2 GB runtime + 2 GB context reserve:
-  Ternary Bonsai 2 27B PTQ1_0 (5.95 GB): fits with room
-  Mellum2.1 Thinking Q4_K_M (8.07 GB): fits with room
-  gpt-oss-20b MXFP4 (13.8 GB): fits with room
-  Qwen3.8-27B Q4_K_M (17 GB): fits with room
-  Gemma 4 31B Q4_K_M (18.32 GB): tight; only a short context fits
-summary: 10 of 10 fit at a medium context; the largest need a shorter context.</pre>
-            <p class="mono-note">Tested 2026-11-24 · Python 3.15.2 · 24 GB Apple M4</p>
-            <p class="provenance">Example output: Output from a local twenty-four gigabyte Mac; your memory, GPU, disk and tools will differ.</p>
-            <p class="limit">This reads memory, the GPU name and installed tools. It cannot predict speed, and a discrete GPU needs the model to fit in VRAM. Sizes are approximate and vary by quantization. This is not a benchmark or a security audit.</p>
+            <pre class="output">.github/workflows/review.yml:4: gh pr view
+candidate lines: 1</pre>
+            <p class="mono-note">Tested 2026-11-19 · Python 3.15.2 · local workflow fixture</p>
+            <p class="provenance">Example output: Output from a local one-workflow fixture; filenames, line numbers and counts will differ in your repository.</p>
+            <p class="limit">A match is a place to read, not proof of a polling loop, CLI support or preview access. This is not a security audit. No commands from the repository are executed.</p>
             <p class="limit">This is a scope check, not a security audit.</p>
           </div>
         </div>
@@ -340,11 +258,11 @@ summary: 10 of 10 fit at a medium context; the largest need a shorter context.</
 
       <section id="agent">
         <h2>Hand it to your agent</h2>
-        <p>The agent prompt below will inspect your machine: how much memory you have, what your graphics card looks like, and which local-model tools are already installed. It then reports which open-weight coding models would fit at a medium context. It stops before downloading or changing anything, so you get the answer without the commitment.</p>
+        <p>The agent will walk through your app&#x27;s GitHub authentication setup and check whether it can survive an expiring access token — where the token is stored, how calls are made, and whether anything refreshes it. It stops before editing anything, so you decide what to fix and how.</p>
         <div class="agent-prompt">
           <h3>Agent prompt</h3>
           <p>Paste this into the coding agent you already use. It is written to inspect before editing and to stop at the approval boundary.</p>
-          <pre><code id="agent-prompt">You are auditing my setup for The Working Copy edition &quot;A sailor built fifty AI tools that never upload your files&quot;. Work read-only until I approve changes. Read the source at https://offlaneai.com/, list every factual claim in the article, and check each one against that source. Report any claim the source does not support and any concrete step the article asks me to take. Do not print API keys, tokens, or credential-bearing URLs. Propose the smallest correction and wait for my approval before editing.</code></pre>
+          <pre><code id="agent-prompt">You are auditing my setup for The Working Copy edition &quot;GitHub is killing the token that never dies&quot;. Work read-only until I approve changes. Read the source at https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/, list every factual claim in the article, and check each one against that source. Report any claim the source does not support and any concrete step the article asks me to take. Do not print API keys, tokens, or credential-bearing URLs. Propose the smallest correction and wait for my approval before editing.</code></pre>
           <button class="btn-orange" data-copy-target="agent-prompt">
             <svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"/></svg>
             <span>Copy agent prompt</span>
@@ -355,17 +273,17 @@ summary: 10 of 10 fit at a medium context; the largest need a shorter context.</
       <section id="watch">
         <h2>Also worth reading</h2>
         <ul class="watch-list">
-          <li><strong class="watch-title">Browser GPU access keeps expanding</strong><span class="watch-detail">WebGPU, the browser feature these tools rely on, is what makes local in-browser AI possible. As it lands on more devices, expect more tools that skip the upload entirely.</span></li>
-          <li><strong class="watch-title">The original Show HN thread</strong><span class="watch-detail">The developer, who works at sea, answers questions about the build in the Hacker News thread. Worth reading for how he describes building the whole thing with AI assistance.</span></li>
-          <li><strong class="watch-title">Phone support is the honest limitation</strong><span class="watch-detail">The site works on any operating system and on phones, but not every tool runs there, because everything executes on the device&#x27;s own hardware. Measure before assuming.</span></li>
+          <li><strong class="watch-title">Refreshing user access tokens</strong><span class="watch-detail">GitHub&#x27;s own documentation on the refresh token exchange — the exact request your app sends when an eight-hour access token expires.</span></li>
+          <li><strong class="watch-title">Expiring access tokens for OAuth apps</strong><span class="watch-detail">The section of the OAuth apps authorization docs covering what changes and what stays the same for apps registered before the deadline.</span></li>
+          <li><strong class="watch-title">Your SDK&#x27;s token refresh support</strong><span class="watch-detail">Check whether the authentication library your app already uses handles refresh automatically — GitHub&#x27;s announcement specifically says to confirm this before registering a new app.</span></li>
         </ul>
       </section>
 
       <section id="sources">
         <h2>Sources</h2>
         <ul class="source-list source-list-inline">
-          <li><a href="https://offlaneai.com/">Show HN: AI tools that run in browser via WebGPU with no uploads<svg class="icon icon-sm" aria-hidden="true"><use href="#i-external-link"/></svg></a></li>
-          <li><a href="/editions/2026-12-05/run/check-local-ai.py">The runnable example used in this article<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+          <li><a href="https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/">New GitHub Apps and OAuth apps require expiring user tokens<svg class="icon icon-sm" aria-hidden="true"><use href="#i-external-link"/></svg></a></li>
+          <li><a href="/editions/2026-12-06/run/find-pr-checks.py">The runnable example used in this article<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
         </ul>
       </section>
     </div>
@@ -389,8 +307,8 @@ summary: 10 of 10 fit at a medium context; the largest need a shorter context.</
           <p>Ideas you can run. A developer publication from Legacy AI.</p>
         </div>
       </div>
-      <p class="foot-links"><a href="/archive/">Archive</a><a href="/editions/2026-12-05/audio/2026-12-05-narration.md">Audio transcript</a><a href="https://legacyai.space">Legacy AI</a><a href="https://floydslabs.com">Floyd's Labs</a></p>
-      <p>Edition 015, 2026-12-05. The written article is authoritative.</p>
+      <p class="foot-links"><a href="/archive/">Archive</a><a href="/editions/2026-12-06/audio/2026-12-06-narration.md">Audio transcript</a><a href="https://legacyai.space">Legacy AI</a><a href="https://floydslabs.com">Floyd's Labs</a></p>
+      <p>Edition 016, 2026-12-06. The written article is authoritative.</p>
       <p>Audio edition narrated by Uncle Burt. Built locally; no external CDN.</p>
     </footer>
   </main>
@@ -400,7 +318,7 @@ summary: 10 of 10 fit at a medium context; the largest need a shorter context.</
       <div class="listen-head"><h2>Run this</h2><span class="chip">Patch</span></div>
       <div class="aside-run">
         <img class="aside-patch" src="/assets/brand/patch-320.7f34876db4.png" alt="Patch, the Working Copy badger" width="72" height="72">
-        <p>Measure the machine before you download the model.</p>
+        <p>One matching line is a place to ask a question, not a reason to rewrite a workflow.</p>
       </div>
       <button class="btn-orange" data-copy-target="run-snippet">
         <svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"/></svg>
@@ -410,7 +328,7 @@ summary: 10 of 10 fit at a medium context; the largest need a shorter context.</
         <svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"/></svg>
         <span>Copy agent prompt</span>
       </button>
-      <a class="btn-secondary" href="/editions/2026-12-05/run/check-local-ai.py">Open the full example<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      <a class="btn-secondary" href="/editions/2026-12-06/run/find-pr-checks.py">Open the full example<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
     </section>
 
     <section class="about-card">

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F5EDE0">
-<title>GitHub is killing the token that never dies — The Working Copy</title>
-<meta name="description" content="Starting January 5, 2027, new GitHub Apps and OAuth apps get user tokens that expire after eight hours. If your app can&#x27;t refresh, it breaks.">
-<meta property="og:title" content="GitHub is killing the token that never dies — The Working Copy">
-<meta property="og:description" content="Starting January 5, 2027, new GitHub Apps and OAuth apps get user tokens that expire after eight hours. If your app can&#x27;t refresh, it breaks.">
+<title>Cloudflare open-sourced the security audit that costs less than lunch — The Working Copy</title>
+<meta name="description" content="The new version of the security-audit skill runs on whatever frontier model you already pay for, and a full audit of a typical service runs about fifteen to a hundred dollars.">
+<meta property="og:title" content="Cloudflare open-sourced the security audit that costs less than lunch — The Working Copy">
+<meta property="og:description" content="The new version of the security-audit skill runs on whatever frontier model you already pay for, and a full audit of a typical service runs about fifteen to a hundred dollars.">
 <meta property="og:type" content="article">
 
 
@@ -91,7 +91,7 @@
 <div class="shell">
   <aside class="rail" aria-label="Article navigation">
     <div class="rail-block">
-      <p class="rail-date">December 6, 2026<span>Edition 016</span></p>
+      <p class="rail-date">December 10, 2026<span>Edition 017</span></p>
       <nav class="rail-nav" aria-label="In this article">
         <a class="rail-link" href="#story">The story</a>
         <a class="rail-link" href="#why">Why it matters</a>
@@ -120,13 +120,13 @@
     <p class="publication-intro">Practical notes from building agents, tools, and useful software. Each article connects an idea to code you can run—with source links, clear setup steps, and enough explanation to make it your own.</p>
 
     <header class="article-head">
-      <h1>GitHub is killing the token that never dies</h1>
-      <p class="article-lede">In January, GitHub quietly removes a checkbox you&#x27;ve probably never noticed: the one that lets a new app&#x27;s user tokens live forever. Every new GitHub App and OAuth app will instead issue access tokens that die after eight hours. If your app doesn&#x27;t know how to use a refresh token, it will work beautifully for eight hours and then mysteriously stop.</p>
+      <h1>Cloudflare open-sourced the security audit that costs less than lunch</h1>
+      <p class="article-lede">Cloudflare just shipped a new version of its open-source security-audit tool, and the pitch is refreshingly rude toward the genre: it&#x27;s not really a &quot;skill&quot; anymore, it&#x27;s a harness pretending to be one. It runs on any modern frontier model, digs into your actual codebase, and costs about as much as a team lunch. If you&#x27;ve ever wanted a serious security pass on a side project without a security team, this is the week to try it.</p>
       <div class="meta-line">
-        <span>December 6, 2026</span>
+        <span>December 10, 2026</span>
         <span class="meta-sep" aria-hidden="true"></span>
         <span>4 min read</span>
-        <span class="chip">Developer tools</span>
+        <span class="chip">Repository tools</span>
       </div>
       <p class="byline">By Legacy AI</p>
     </header>
@@ -137,7 +137,7 @@
           <span class="listen-icon" aria-hidden="true"><svg class="icon"><use href="#i-headphones"/></svg></span>
           <span class="listen-bar-copy">
             <strong id="listen-title">Listen to this article</strong>
-            <span class="mono" data-audio-clock>8:02</span>
+            <span class="mono" data-audio-clock>8:06</span>
           </span>
           <svg class="icon listen-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
         </button>
@@ -154,25 +154,23 @@
           <button class="listen-control" data-audio-back aria-label="Rewind 10 seconds"><span class="mono">-10</span></button>
           <button class="listen-control" data-audio-stop aria-label="Stop audio">Stop</button>
           <button class="listen-control" data-audio-forward aria-label="Forward 10 seconds"><span class="mono">+10</span></button>
-          <a class="listen-control" href="/assets/audio/2026-12-06.b2aabc0413.mp3" download>Download</a>
+          <a class="listen-control" href="/assets/audio/2026-12-10.1ddd4c9438.mp3" download>Download</a>
         </div>
       </div>
-      <audio id="articleAudio" src="/assets/audio/2026-12-06.b2aabc0413.mp3" preload="metadata"></audio>
+      <audio id="articleAudio" src="/assets/audio/2026-12-10.1ddd4c9438.mp3" preload="metadata"></audio>
     </section>
 
     <div class="article-body">
       <section id="story">
-<h2>What actually changed</h2>
-<p>A GitHub App or OAuth app is a program you register with GitHub so it can act on a user&#x27;s behalf — think sign-in-with-GitHub buttons, CI tools, anything that asks &quot;authorize this app?&quot; After the user says yes, your app gets an access token: a string that proves it&#x27;s allowed to act as that user. Until now, you could register a new app and opt out of token expiration, which meant that token stayed valid until someone explicitly revoked it. Forever, in practice.</p>
-<p>The catch is that a non-expiring token is a gift that keeps on giving to whoever steals it. A leaked token in a log file, a screenshot, or a git history works indefinitely. Starting January 5, 2027, newly registered apps on GitHub.com and GHE.com can&#x27;t opt out at all: user access tokens expire after eight hours, and your app receives a refresh token alongside each access token. Tokens issued before then are unaffected — this only bites new registrations. So this weekend is a fine time to learn the flow before you need it.</p>
-<p>One detail worth repeating: expiring tokens were already the default for new apps. GitHub is removing the escape hatch, not flipping a default. If you&#x27;ve registered an app recently and never touched the setting, you may already be living in the expiring world without noticing.</p>
-<h2>The refresh dance</h2>
-<p>The flow is simple once you see it. Your app gets a short-lived access token and a refresh token. When the access token expires, your app sends the refresh token to GitHub and receives a fresh access token — no user sign-in required. The user&#x27;s experience never changes; your app just has to run this exchange quietly in the background. GitHub&#x27;s advice in the announcement is blunt: make sure your app or authentication SDK supports the refresh token flow before you register the new app. Not after. After is when you find out at hour eight.</p>
-<p>Here&#x27;s a worked way to find that out on purpose. Sign in with your app, note the time, and let a script keep calling the GitHub API with the access token. For eight hours, everything works. Then, at expiry, calls start failing — that&#x27;s the moment your refresh code needs to fire: send the refresh token, receive a new access token, retry the failed call. If your SDK does this automatically, the only observable difference is a slightly slower request at the eight-hour mark. If it doesn&#x27;t, the failure is your test result, and you&#x27;ve found the bug on a Tuesday instead of in production.</p>
-<p>The place this actually breaks is not the sign-in flow — that gets a fresh token every time. It&#x27;s the long-running job, the scheduled task, the background worker that authenticated once and assumed the token was eternal. Those are the code paths to walk through and check before January.</p>
-<h2>What to do before January</h2>
-<p>If you&#x27;re building something new and it talks to GitHub on a user&#x27;s behalf, two steps: pick an SDK that handles refresh tokens for you (GitHub&#x27;s announcement specifically says to confirm this), and test that your app survives past eight hours with a long-running job or scheduled task. GitHub&#x27;s docs on refreshing user access tokens cover the exact exchange, and the &quot;Expiring access tokens&quot; section of the OAuth apps authorization docs covers the rest.</p>
-<p>If your app was registered before the change, you have breathing room: existing tokens aren&#x27;t affected, and the change only applies to newly registered apps. But &quot;you can still opt out until January&quot; is not a migration plan — it&#x27;s a countdown. Confirm your SDK, walk your background jobs, and enjoy the fact that your future leaked tokens will now have a shelf life shorter than most office leftovers.</p>
+<h2>What it is and why it&#x27;s not just another prompt</h2>
+<p>The first version of security-audit-skill was open-sourced in June, and Cloudflare says it has since become the most-starred security skill on GitHub, with over eighty thousand stars. The new version, released today, is built from everything the team learned finding bugs at scale, including the bugs they missed. That last detail is doing a lot of honest work in the announcement, and it&#x27;s the kind of admission you want from a security tool.</p>
+<p>Two claims matter for working developers. First, it doesn&#x27;t need a special cyber model: it runs on whatever modern frontier model you already use, so there&#x27;s no new vendor relationship to negotiate with your wallet. Second, the economics are sane. A full audit of a typical service costs roughly fifteen to a hundred dollars in model spend, which means it&#x27;s feasible to run on large codebases and not just on the one service your CTO cares about.</p>
+<h2>The technique: read the repo before you audit the repo</h2>
+<p>The tool&#x27;s real trick, per Cloudflare, is that it tries to genuinely come to grips with your codebase rather than pattern-matching a few scary lines. That&#x27;s also the correct first move for you, whether you run their skill or not: before you point any audit at a repository, you should know what&#x27;s in it. Where are the entry points? What&#x27;s in the docs? Which files are so large they&#x27;ll eat your token budget before the model has read anything meaningful?</p>
+<p>The Run this block below does exactly that, read-only, on your own repository. You feed it nothing; it inspects the entry points, the documentation, and the biggest files, and reports what it finds. The observable output is a map of your codebase&#x27;s shape: what a request touches first, where the README promises behavior, and which files are the heavy ones. That map is the same reconnaissance the audit skill does internally, and it&#x27;s also how you sanity-check whether an audit&#x27;s findings are real. If a tool claims a bug in a file the entry points never reach, you now have grounds for skepticism.</p>
+<h2>What to do with your afternoon</h2>
+<p>Start with the recon pass on one repository you own, today. It changes nothing, prints no secrets, and takes minutes. Then, if you want the full experience, run the new security-audit skill on that same repository using your existing model account, and set expectations by the published range: fifteen to a hundred dollars in model spend for a typical service. Treat the findings as a review queue, not a verdict.</p>
+<p>The repeatable habit worth keeping is the order: reconnaissance, then audit, then triage. It works with Cloudflare&#x27;s tool, with any other scanner, and with the junior-on-your-team code review you ask for next Friday. Tools that skip step one tend to find bugs that live only in their imagination.</p>
       </section>
 
 
@@ -180,9 +178,9 @@
       <section id="why">
         <h2>Why it matters</h2>
         <ul class="checklist">
-          <li>If you register a new GitHub App or OAuth app after January 5, 2027, your app must handle refresh tokens or it stops working eight hours after sign-in.</li>
-          <li>A leaked token that expires in eight hours is a bad afternoon; a leaked token that never expires is an incident report — this change shrinks the blast radius of credential mistakes.</li>
-          <li>Long-running jobs and scheduled scripts, not interactive logins, are where the eight-hour expiry will bite you first.</li>
+          <li>You can now afford a real security pass on personal and small-team projects, since a typical full audit costs about fifteen to a hundred dollars in model spend.</li>
+          <li>It runs on the frontier model you already use, so there&#x27;s no new account, vendor, or special model to buy before you try it.</li>
+          <li>The repo-reconnaissance step it&#x27;s built around is a portable habit: it improves any audit, scanner, or code review you&#x27;ll ever run.</li>
         </ul>
       </section>
 
@@ -191,41 +189,43 @@
           <img class="patch" src="/assets/brand/patch-320.7f34876db4.png" srcset="/assets/brand/patch-320.7f34876db4.png 320w, /assets/brand/patch-640.ee0c24400f.png 640w" sizes="120px" alt="Patch, the Working Copy badger, holding a code card" width="120" height="120">
           <div>
             <h2 id="run-title">Run this</h2>
-            <p>Scan the workflow files in your own repository for lines that check a PR or a run with the GitHub CLI. Inspect the matching step before deciding whether to change it.</p>
+            <p>Inspect any local repository&#x27;s entry points, docs, and biggest files before you let an agent use it.</p>
           </div>
         </div>
-        <div class="run-scope"><p class="section-note">The source for this edition is the GitHub changelog post titled New GitHub Apps and OAuth apps require expiring user tokens. Use its project link if it names one, or run this check on your own setup.</p></div><div class="run-scope"><h3>Or run it on your own repository</h3><pre class="output"><code>python3 find-pr-checks.py /path/to/your/repo</code></pre></div>
+        <div class="run-scope"><p class="section-note">The source for this edition is the Cloudflare blog post titled Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed. Use its project link if it names one, or run this check on your own setup.</p></div><div class="run-scope"><h3>Or run it on your own repository</h3><pre class="output"><code>python3 inspect-repo.py /path/to/your/repo</code></pre></div>
         <div class="run-grid">
           <div class="run-step run-code">
             <h3>Copy snippet</h3>
             <pre><code id="run-snippet">#!/usr/bin/env python3
-&quot;&quot;&quot;List workflow lines that may be polling GitHub. Local, read-only; no CLI login.&quot;&quot;&quot;
-import argparse
-import pathlib
-import re
+&quot;&quot;&quot;Read a repository before you run it. Usage: python3 inspect-repo.py /path/to/repo&quot;&quot;&quot;
+import collections, pathlib, re, sys
 
-CHECK = re.compile(r&#x27;\bgh\s+(?:pr\s+(?:view|checks)|run\s+(?:view|watch))\b&#x27;)
+if len(sys.argv) != 2:
+    print(&quot;usage: python3 inspect-repo.py /path/to/repo&quot;)
+    raise SystemExit(2)
+root = pathlib.Path(sys.argv[1]).expanduser()
+if not root.is_dir():
+    print(f&quot;not a directory: {root}&quot;)
+    raise SystemExit(1)
 
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(&#x27;repository&#x27;, type=pathlib.Path)
-    root = parser.parse_args().repository.resolve(strict=True)
-    workflows = root / &#x27;.github&#x27; / &#x27;workflows&#x27;
-    hits = 0
-    for path in sorted(workflows.glob(&#x27;*&#x27;)):
-        if (path.suffix.lower() not in (&#x27;.yml&#x27;, &#x27;.yaml&#x27;) or not path.is_file() or
-                not path.resolve().is_relative_to(root) or path.stat().st_size &gt; 1_000_000):
-            continue
-        for number, line in enumerate(path.read_text(errors=&#x27;replace&#x27;).splitlines(), 1):
-            if not line.lstrip().startswith(&#x27;#&#x27;) and (match := CHECK.search(line)):
-                print(f&#x27;{path.relative_to(root)}:{number}: {match.group()}&#x27;)
-                hits += 1
-    print(f&#x27;candidate lines: {hits}&#x27;)
-
-
-if __name__ == &#x27;__main__&#x27;:
-    main()
+skip = {&quot;.git&quot;, &quot;node_modules&quot;, &quot;vendor&quot;, &quot;dist&quot;, &quot;build&quot;, &quot;.venv&quot;, &quot;__pycache__&quot;}
+files = [p for p in root.rglob(&quot;*&quot;) if p.is_file() and not any(part in skip for part in p.parts)]
+suffixes = collections.Counter(p.suffix.lower() or &quot;(none)&quot; for p in files)
+print(f&quot;files: {len(files)}&quot;)
+print(&quot;top level: &quot; + &quot;, &quot;.join(sorted(p.name for p in root.iterdir() if p.name not in skip)[:20]))
+readme = next((p for p in (root / &quot;README.md&quot;, root / &quot;README.rst&quot;, root / &quot;README&quot;) if p.is_file()), None)
+if readme:
+    headings = [line.strip() for line in readme.read_text(encoding=&quot;utf-8&quot;, errors=&quot;replace&quot;).splitlines() if re.match(r&quot;^#{1,3}\s&quot;, line.strip())]
+    print(f&quot;readme: {readme.name}&quot;)
+    for heading in headings[:12]:
+        print(&quot;  &quot; + heading)
+else:
+    print(&quot;readme: none found&quot;)
+print(&quot;languages: &quot; + &quot;, &quot;.join(f&quot;{suffix} {count}&quot; for suffix, count in suffixes.most_common(6)))
+print(&quot;largest source files:&quot;)
+for path in sorted(files, key=lambda p: p.stat().st_size, reverse=True)[:5]:
+    print(f&quot;  {path.relative_to(root)}  {path.stat().st_size} bytes&quot;)
+print(&quot;Next: read the entry point and the tests before you run anything. File names are not a security review.&quot;)
 </code></pre>
             <button class="btn-orange" data-copy-target="run-snippet">
               <svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"/></svg>
@@ -235,22 +235,32 @@ if __name__ == &#x27;__main__&#x27;:
           <div class="run-step">
             <h3>Open full example</h3>
             <p>The complete script, with the checks described above and a short explanation.</p>
-            <a class="run-link" href="/editions/2026-12-06/run/find-pr-checks.py">find-pr-checks.py<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            <a class="run-link" href="/editions/2026-12-10/run/inspect-repo.py">inspect-repo.py<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
             <p class="mono-note">Python 3.15.2 · no dependencies</p>
           </div>
           <div class="run-step">
             <h3>View source</h3>
             <p>The upstream item this edition is built on.</p>
-            <a class="run-link" href="https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/">GitHub changelog<svg class="icon icon-sm" aria-hidden="true"><use href="#i-external-link"/></svg></a>
-            <a class="run-link" href="/editions/2026-12-06/run/find-pr-checks.py">View find-pr-checks.py<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            <a class="run-link" href="https://blog.cloudflare.com/new-security-audit-skill/">Cloudflare blog<svg class="icon icon-sm" aria-hidden="true"><use href="#i-external-link"/></svg></a>
+            <a class="run-link" href="/editions/2026-12-10/run/inspect-repo.py">View inspect-repo.py<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
           </div>
           <div class="run-step run-result">
             <h3>Check your result</h3>
-            <pre class="output">.github/workflows/review.yml:4: gh pr view
-candidate lines: 1</pre>
-            <p class="mono-note">Tested 2026-11-19 · Python 3.15.2 · local workflow fixture</p>
-            <p class="provenance">Example output: Output from a local one-workflow fixture; filenames, line numbers and counts will differ in your repository.</p>
-            <p class="limit">A match is a place to read, not proof of a polling loop, CLI support or preview access. This is not a security audit. No commands from the repository are executed.</p>
+            <pre class="output">files: 4
+top level: README.md, package.json, src, tests
+readme: README.md
+  # Example project
+  ## Getting started
+languages: .py 2, .md 1, .json 1
+largest source files:
+  README.md  56 bytes
+  tests/test_app.py  31 bytes
+  package.json  19 bytes
+  src/app.py  15 bytes
+Next: read the entry point and the tests before you run anything. File names are not a security review.</pre>
+            <p class="mono-note">Tested 2026-11-18 · Python 3.15.2 · macOS 27.3</p>
+            <p class="provenance">Example output: Example output from a local test repository; your output will differ.</p>
+            <p class="limit">This is a structural read, not a security audit. It does not inspect dependencies, build scripts, or runtime behavior.</p>
             <p class="limit">This is a scope check, not a security audit.</p>
           </div>
         </div>
@@ -258,11 +268,11 @@ candidate lines: 1</pre>
 
       <section id="agent">
         <h2>Hand it to your agent</h2>
-        <p>The agent will walk through your app&#x27;s GitHub authentication setup and check whether it can survive an expiring access token — where the token is stored, how calls are made, and whether anything refreshes it. It stops before editing anything, so you decide what to fix and how.</p>
+        <p>Your agent is going to walk through a local repository and read before it judges. It will look at the entry points, the documentation, and the biggest files, and report what it finds. It stops before editing anything and prints no secrets.</p>
         <div class="agent-prompt">
           <h3>Agent prompt</h3>
           <p>Paste this into the coding agent you already use. It is written to inspect before editing and to stop at the approval boundary.</p>
-          <pre><code id="agent-prompt">You are auditing my setup for The Working Copy edition &quot;GitHub is killing the token that never dies&quot;. Work read-only until I approve changes. Read the source at https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/, list every factual claim in the article, and check each one against that source. Report any claim the source does not support and any concrete step the article asks me to take. Do not print API keys, tokens, or credential-bearing URLs. Propose the smallest correction and wait for my approval before editing.</code></pre>
+          <pre><code id="agent-prompt">You are auditing my setup for The Working Copy edition &quot;Cloudflare open-sourced the security audit that costs less than lunch&quot;. Work read-only until I approve changes. Read the source at https://blog.cloudflare.com/new-security-audit-skill/, list every factual claim in the article, and check each one against that source. Report any claim the source does not support and any concrete step the article asks me to take. Do not print API keys, tokens, or credential-bearing URLs. Propose the smallest correction and wait for my approval before editing.</code></pre>
           <button class="btn-orange" data-copy-target="agent-prompt">
             <svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"/></svg>
             <span>Copy agent prompt</span>
@@ -273,17 +283,17 @@ candidate lines: 1</pre>
       <section id="watch">
         <h2>Also worth reading</h2>
         <ul class="watch-list">
-          <li><strong class="watch-title">Refreshing user access tokens</strong><span class="watch-detail">GitHub&#x27;s own documentation on the refresh token exchange — the exact request your app sends when an eight-hour access token expires.</span></li>
-          <li><strong class="watch-title">Expiring access tokens for OAuth apps</strong><span class="watch-detail">The section of the OAuth apps authorization docs covering what changes and what stays the same for apps registered before the deadline.</span></li>
-          <li><strong class="watch-title">Your SDK&#x27;s token refresh support</strong><span class="watch-detail">Check whether the authentication library your app already uses handles refresh automatically — GitHub&#x27;s announcement specifically says to confirm this before registering a new app.</span></li>
+          <li><strong class="watch-title">The original vulnerability research harness post</strong><span class="watch-detail">Cloudflare&#x27;s earlier writing on why a plain skill doesn&#x27;t cut it, and how the harness approach grew out of it.</span></li>
+          <li><strong class="watch-title">The cost line in the announcement</strong><span class="watch-detail">Fifteen to a hundred dollars per typical service audit is the number to quote when someone asks why you spent an afternoon on this.</span></li>
+          <li><strong class="watch-title">What it finds that other tools miss</strong><span class="watch-detail">Cloudflare claims the new version catches bugs other open-source tools miss, built from bugs they found and ones they missed. Verify on your own repo, not their blog.</span></li>
         </ul>
       </section>
 
       <section id="sources">
         <h2>Sources</h2>
         <ul class="source-list source-list-inline">
-          <li><a href="https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/">New GitHub Apps and OAuth apps require expiring user tokens<svg class="icon icon-sm" aria-hidden="true"><use href="#i-external-link"/></svg></a></li>
-          <li><a href="/editions/2026-12-06/run/find-pr-checks.py">The runnable example used in this article<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+          <li><a href="https://blog.cloudflare.com/new-security-audit-skill/">Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed<svg class="icon icon-sm" aria-hidden="true"><use href="#i-external-link"/></svg></a></li>
+          <li><a href="/editions/2026-12-10/run/inspect-repo.py">The runnable example used in this article<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
         </ul>
       </section>
     </div>
@@ -307,8 +317,8 @@ candidate lines: 1</pre>
           <p>Ideas you can run. A developer publication from Legacy AI.</p>
         </div>
       </div>
-      <p class="foot-links"><a href="/archive/">Archive</a><a href="/editions/2026-12-06/audio/2026-12-06-narration.md">Audio transcript</a><a href="https://legacyai.space">Legacy AI</a><a href="https://floydslabs.com">Floyd's Labs</a></p>
-      <p>Edition 016, 2026-12-06. The written article is authoritative.</p>
+      <p class="foot-links"><a href="/archive/">Archive</a><a href="/editions/2026-12-10/audio/2026-12-10-narration.md">Audio transcript</a><a href="https://legacyai.space">Legacy AI</a><a href="https://floydslabs.com">Floyd's Labs</a></p>
+      <p>Edition 017, 2026-12-10. The written article is authoritative.</p>
       <p>Audio edition narrated by Uncle Burt. Built locally; no external CDN.</p>
     </footer>
   </main>
@@ -318,7 +328,7 @@ candidate lines: 1</pre>
       <div class="listen-head"><h2>Run this</h2><span class="chip">Patch</span></div>
       <div class="aside-run">
         <img class="aside-patch" src="/assets/brand/patch-320.7f34876db4.png" alt="Patch, the Working Copy badger" width="72" height="72">
-        <p>One matching line is a place to ask a question, not a reason to rewrite a workflow.</p>
+        <p>Read the seams before you run the engine. The script is read-only.</p>
       </div>
       <button class="btn-orange" data-copy-target="run-snippet">
         <svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"/></svg>
@@ -328,7 +338,7 @@ candidate lines: 1</pre>
         <svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"/></svg>
         <span>Copy agent prompt</span>
       </button>
-      <a class="btn-secondary" href="/editions/2026-12-06/run/find-pr-checks.py">Open the full example<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      <a class="btn-secondary" href="/editions/2026-12-10/run/inspect-repo.py">Open the full example<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
     </section>
 
     <section class="about-card">

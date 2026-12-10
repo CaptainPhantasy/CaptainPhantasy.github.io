@@ -4,6 +4,14 @@
   "publisher": "Legacy AI",
   "editions": [
     {
+      "slug": "2026-12-10",
+      "date": "2026-12-10",
+      "title": "Cloudflare open-sourced the security audit that costs less than lunch",
+      "excerpt": "The new version of the security-audit skill runs on whatever frontier model you already pay for, and a full audit of a typical service runs about fifteen to a hundred dollars.",
+      "duration": "8:06",
+      "url": "/editions/2026-12-10/"
+    },
+    {
       "slug": "2026-12-06",
       "date": "2026-12-06",
       "title": "GitHub is killing the token that never dies",

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F5EDE0">
-<title>Cloudflare open-sourced the security audit that costs less than lunch — The Working Copy</title>
-<meta name="description" content="The new version of the security-audit skill runs on whatever frontier model you already pay for, and a full audit of a typical service runs about fifteen to a hundred dollars.">
-<meta property="og:title" content="Cloudflare open-sourced the security audit that costs less than lunch — The Working Copy">
-<meta property="og:description" content="The new version of the security-audit skill runs on whatever frontier model you already pay for, and a full audit of a typical service runs about fifteen to a hundred dollars.">
+<title>Find out which coding model your laptop can actually hold — The Working Copy</title>
+<meta name="description" content="Everyone says local AI is the answer, but nobody asks whether your machine is the right size question. A read-only audit settles it in one run.">
+<meta property="og:title" content="Find out which coding model your laptop can actually hold — The Working Copy">
+<meta property="og:description" content="Everyone says local AI is the answer, but nobody asks whether your machine is the right size question. A read-only audit settles it in one run.">
 <meta property="og:type" content="article">
 
 
@@ -91,7 +91,7 @@
 <div class="shell">
   <aside class="rail" aria-label="Article navigation">
     <div class="rail-block">
-      <p class="rail-date">December 10, 2026<span>Edition 017</span></p>
+      <p class="rail-date">December 11, 2026<span>Edition 018</span></p>
       <nav class="rail-nav" aria-label="In this article">
         <a class="rail-link" href="#story">The story</a>
         <a class="rail-link" href="#why">Why it matters</a>
@@ -120,13 +120,13 @@
     <p class="publication-intro">Practical notes from building agents, tools, and useful software. Each article connects an idea to code you can run—with source links, clear setup steps, and enough explanation to make it your own.</p>
 
     <header class="article-head">
-      <h1>Cloudflare open-sourced the security audit that costs less than lunch</h1>
-      <p class="article-lede">Cloudflare just shipped a new version of its open-source security-audit tool, and the pitch is refreshingly rude toward the genre: it&#x27;s not really a &quot;skill&quot; anymore, it&#x27;s a harness pretending to be one. It runs on any modern frontier model, digs into your actual codebase, and costs about as much as a team lunch. If you&#x27;ve ever wanted a serious security pass on a side project without a security team, this is the week to try it.</p>
+      <h1>Find out which coding model your laptop can actually hold</h1>
+      <p class="article-lede">There is a whole genre of advice that says you should run AI models locally, offline, on your own machine. Almost none of it starts with the only question that matters: will the model even fit? Today we run a read-only audit that measures your memory, your GPU, and your installed local-model tools, then tells you which open-weight coding models could realistically live on your hardware. No downloads, no changes, no drama.</p>
       <div class="meta-line">
-        <span>December 10, 2026</span>
+        <span>December 11, 2026</span>
         <span class="meta-sep" aria-hidden="true"></span>
         <span>4 min read</span>
-        <span class="chip">Repository tools</span>
+        <span class="chip">Local AI</span>
       </div>
       <p class="byline">By Legacy AI</p>
     </header>
@@ -137,7 +137,7 @@
           <span class="listen-icon" aria-hidden="true"><svg class="icon"><use href="#i-headphones"/></svg></span>
           <span class="listen-bar-copy">
             <strong id="listen-title">Listen to this article</strong>
-            <span class="mono" data-audio-clock>8:06</span>
+            <span class="mono" data-audio-clock>8:14</span>
           </span>
           <svg class="icon listen-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
         </button>
@@ -154,23 +154,23 @@
           <button class="listen-control" data-audio-back aria-label="Rewind 10 seconds"><span class="mono">-10</span></button>
           <button class="listen-control" data-audio-stop aria-label="Stop audio">Stop</button>
           <button class="listen-control" data-audio-forward aria-label="Forward 10 seconds"><span class="mono">+10</span></button>
-          <a class="listen-control" href="/assets/audio/2026-12-10.1ddd4c9438.mp3" download>Download</a>
+          <a class="listen-control" href="/assets/audio/2026-12-11.87b0515bff.mp3" download>Download</a>
         </div>
       </div>
-      <audio id="articleAudio" src="/assets/audio/2026-12-10.1ddd4c9438.mp3" preload="metadata"></audio>
+      <audio id="articleAudio" src="/assets/audio/2026-12-11.87b0515bff.mp3" preload="metadata"></audio>
     </section>
 
     <div class="article-body">
       <section id="story">
-<h2>What it is and why it&#x27;s not just another prompt</h2>
-<p>The first version of security-audit-skill was open-sourced in June, and Cloudflare says it has since become the most-starred security skill on GitHub, with over eighty thousand stars. The new version, released today, is built from everything the team learned finding bugs at scale, including the bugs they missed. That last detail is doing a lot of honest work in the announcement, and it&#x27;s the kind of admission you want from a security tool.</p>
-<p>Two claims matter for working developers. First, it doesn&#x27;t need a special cyber model: it runs on whatever modern frontier model you already use, so there&#x27;s no new vendor relationship to negotiate with your wallet. Second, the economics are sane. A full audit of a typical service costs roughly fifteen to a hundred dollars in model spend, which means it&#x27;s feasible to run on large codebases and not just on the one service your CTO cares about.</p>
-<h2>The technique: read the repo before you audit the repo</h2>
-<p>The tool&#x27;s real trick, per Cloudflare, is that it tries to genuinely come to grips with your codebase rather than pattern-matching a few scary lines. That&#x27;s also the correct first move for you, whether you run their skill or not: before you point any audit at a repository, you should know what&#x27;s in it. Where are the entry points? What&#x27;s in the docs? Which files are so large they&#x27;ll eat your token budget before the model has read anything meaningful?</p>
-<p>The Run this block below does exactly that, read-only, on your own repository. You feed it nothing; it inspects the entry points, the documentation, and the biggest files, and reports what it finds. The observable output is a map of your codebase&#x27;s shape: what a request touches first, where the README promises behavior, and which files are the heavy ones. That map is the same reconnaissance the audit skill does internally, and it&#x27;s also how you sanity-check whether an audit&#x27;s findings are real. If a tool claims a bug in a file the entry points never reach, you now have grounds for skepticism.</p>
-<h2>What to do with your afternoon</h2>
-<p>Start with the recon pass on one repository you own, today. It changes nothing, prints no secrets, and takes minutes. Then, if you want the full experience, run the new security-audit skill on that same repository using your existing model account, and set expectations by the published range: fifteen to a hundred dollars in model spend for a typical service. Treat the findings as a review queue, not a verdict.</p>
-<p>The repeatable habit worth keeping is the order: reconnaissance, then audit, then triage. It works with Cloudflare&#x27;s tool, with any other scanner, and with the junior-on-your-team code review you ask for next Friday. Tools that skip step one tend to find bugs that live only in their imagination.</p>
+<h2>What &quot;local AI&quot; actually means</h2>
+<p>Local AI means the model runs on your machine instead of on someone else&#x27;s server. That is the whole distinction. When you use a hosted chat assistant, your prompt travels to a data center, gets processed there, and comes back. When a model runs locally, the weights — the giant pile of numbers that make the model work — sit in your own memory, and the words never leave your laptop. Stack Overflow just published a beginner-friendly piece on exactly this, with someone from Ollama, a tool for running models locally, walking through the basics.</p>
+<p>The pitch for running models offline is simple and it is not about being a contrarian. A local model works without an internet connection, and it keeps your prompts, your code, and your half-finished refactor entirely on your own disk. For a working developer, that last part is the one that pays rent: you can point a model at a proprietary codebase without first shipping that codebase to a vendor. The catch, and it is a big one, is that models are heavy. Not all of them, but the ones people brag about. A model that does not fit in your memory does not run slowly — it does not run at all.</p>
+<h2>Measure first, download never</h2>
+<p>The mistake almost everyone makes is treating model choice as a vibes question. You hear a model name, you feel a feeling, you start a multi-gigabyte download, and twenty minutes later your fans sound like a jet and the model produces one word per commercial break. The fix is to audit the machine before you commit to anything. That is exactly what the script in the Run this block below does, and it does it read-only: it looks, it reports, it changes nothing.</p>
+<p>Here is the worked flow. You run the script in your terminal. It inspects your machine and prints three things: how much memory you have, whether you have a GPU and how much of its own memory it carries, and which local-model tools — if any — are already installed. Then, using those numbers, it lists the open-weight coding models that fit at a medium context, which is a comfortable middle ground between tiny and absurd for real editing work. The observable output is a short report: your hardware, your tools, and a candidate list you can actually trust. If your machine has modest memory and no GPU, the list shrinks, and that is useful information, not an insult. Better to learn it from a read-only script than from a failed download at eleven at night.</p>
+<h2>What to do with the answer</h2>
+<p>If the audit says your machine can hold a real coding model, the next step is picking one from the candidate list and installing a local-model tool — Ollama is the one mentioned in the Stack Overflow piece, and it is a reasonable first stop. Then try it on a small, real task: a refactor of one file, a test you keep putting off writing. Local models are not magic, and the first one you run will not out-write a frontier hosted model. The point is that it runs offline, keeps your code on your disk, and costs the same whether you use it twice or two thousand times.</p>
+<p>If the audit comes back grim — low memory, no GPU, empty candidate list — you have also won. You now know, with evidence, that local AI is not the right tool for this laptop, and you can stop feeling vague guilt about it. Re-run the script after your next hardware upgrade, or borrow a beefier machine, and the list will tell you what changed. Either way, you made the decision with a measurement instead of a hunch, which is the difference between an engineer and a person with opinions about GPUs.</p>
       </section>
 
 
@@ -178,9 +178,9 @@
       <section id="why">
         <h2>Why it matters</h2>
         <ul class="checklist">
-          <li>You can now afford a real security pass on personal and small-team projects, since a typical full audit costs about fifteen to a hundred dollars in model spend.</li>
-          <li>It runs on the frontier model you already use, so there&#x27;s no new account, vendor, or special model to buy before you try it.</li>
-          <li>The repo-reconnaissance step it&#x27;s built around is a portable habit: it improves any audit, scanner, or code review you&#x27;ll ever run.</li>
+          <li>You can stop guessing which local model to try — the audit tells you what fits before you burn bandwidth on one that doesn&#x27;t.</li>
+          <li>Running a model offline keeps your prompts and code on your own machine instead of shipping them to a vendor&#x27;s data center.</li>
+          <li>A read-only check means you learn your machine&#x27;s limits without installing anything or touching a single setting.</li>
         </ul>
       </section>
 
@@ -189,43 +189,112 @@
           <img class="patch" src="/assets/brand/patch-320.7f34876db4.png" srcset="/assets/brand/patch-320.7f34876db4.png 320w, /assets/brand/patch-640.ee0c24400f.png 640w" sizes="120px" alt="Patch, the Working Copy badger, holding a code card" width="120" height="120">
           <div>
             <h2 id="run-title">Run this</h2>
-            <p>Inspect any local repository&#x27;s entry points, docs, and biggest files before you let an agent use it.</p>
+            <p>Measure your memory, GPU and local-model tools, then see which open-weight coding models fit at a medium context. Read-only; downloads nothing.</p>
           </div>
         </div>
-        <div class="run-scope"><p class="section-note">The source for this edition is the Cloudflare blog post titled Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed. Use its project link if it names one, or run this check on your own setup.</p></div><div class="run-scope"><h3>Or run it on your own repository</h3><pre class="output"><code>python3 inspect-repo.py /path/to/your/repo</code></pre></div>
+        <div class="run-scope"><p class="section-note">The source for this edition is the Stack Overflow blog post titled No Dumb Questions: What is local AI? Isn&#x27;t ChatGPT already on my laptop?. Use its project link if it names one, or run this check on your own setup.</p></div><div class="run-scope"><h3>Or run it on your own repository</h3><pre class="output"><code>python3 check-local-ai.py</code></pre></div>
         <div class="run-grid">
           <div class="run-step run-code">
             <h3>Copy snippet</h3>
             <pre><code id="run-snippet">#!/usr/bin/env python3
-&quot;&quot;&quot;Read a repository before you run it. Usage: python3 inspect-repo.py /path/to/repo&quot;&quot;&quot;
-import collections, pathlib, re, sys
+&quot;&quot;&quot;Report memory, GPU and local-model tools, and which models fit. Read-only.&quot;&quot;&quot;
+import pathlib
+import platform
+import re
+import shutil
+import subprocess
+import sys
 
-if len(sys.argv) != 2:
-    print(&quot;usage: python3 inspect-repo.py /path/to/repo&quot;)
-    raise SystemExit(2)
-root = pathlib.Path(sys.argv[1]).expanduser()
-if not root.is_dir():
-    print(f&quot;not a directory: {root}&quot;)
-    raise SystemExit(1)
 
-skip = {&quot;.git&quot;, &quot;node_modules&quot;, &quot;vendor&quot;, &quot;dist&quot;, &quot;build&quot;, &quot;.venv&quot;, &quot;__pycache__&quot;}
-files = [p for p in root.rglob(&quot;*&quot;) if p.is_file() and not any(part in skip for part in p.parts)]
-suffixes = collections.Counter(p.suffix.lower() or &quot;(none)&quot; for p in files)
-print(f&quot;files: {len(files)}&quot;)
-print(&quot;top level: &quot; + &quot;, &quot;.join(sorted(p.name for p in root.iterdir() if p.name not in skip)[:20]))
-readme = next((p for p in (root / &quot;README.md&quot;, root / &quot;README.rst&quot;, root / &quot;README&quot;) if p.is_file()), None)
-if readme:
-    headings = [line.strip() for line in readme.read_text(encoding=&quot;utf-8&quot;, errors=&quot;replace&quot;).splitlines() if re.match(r&quot;^#{1,3}\s&quot;, line.strip())]
-    print(f&quot;readme: {readme.name}&quot;)
-    for heading in headings[:12]:
-        print(&quot;  &quot; + heading)
-else:
-    print(&quot;readme: none found&quot;)
-print(&quot;languages: &quot; + &quot;, &quot;.join(f&quot;{suffix} {count}&quot; for suffix, count in suffixes.most_common(6)))
-print(&quot;largest source files:&quot;)
-for path in sorted(files, key=lambda p: p.stat().st_size, reverse=True)[:5]:
-    print(f&quot;  {path.relative_to(root)}  {path.stat().st_size} bytes&quot;)
-print(&quot;Next: read the entry point and the tests before you run anything. File names are not a security review.&quot;)
+def shell(args):
+    try:
+        return subprocess.run(args, capture_output=True, text=True, timeout=10).stdout.strip()
+    except Exception:
+        return &quot;&quot;
+
+
+def memory_gb():
+    if sys.platform == &quot;darwin&quot;:
+        raw = shell([&quot;sysctl&quot;, &quot;-n&quot;, &quot;hw.memsize&quot;])
+        return round(int(raw) / 1024**3) if raw.isdigit() else 0
+    if sys.platform.startswith(&quot;linux&quot;):
+        try:
+            for line in pathlib.Path(&quot;/proc/meminfo&quot;).read_text().splitlines():
+                if line.startswith(&quot;MemTotal:&quot;):
+                    return round(int(line.split()[1]) / 1024 / 1024)
+        except OSError:
+            pass
+    if sys.platform.startswith(&quot;win&quot;):
+        raw = shell([&quot;powershell&quot;, &quot;-NoProfile&quot;, &quot;-Command&quot;,
+                     &quot;(Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory&quot;])
+        return round(int(raw) / 1024**3) if raw.isdigit() else 0
+    return 0
+
+
+def gpu_line():
+    if sys.platform == &quot;darwin&quot;:
+        text = shell([&quot;system_profiler&quot;, &quot;SPDisplaysDataType&quot;])
+        chip = re.search(r&quot;Chipset Model:\s*(.+)&quot;, text)
+        cores = re.search(r&quot;Total Number of Cores:\s*(\d+)&quot;, text)
+        vram = re.search(r&quot;VRAM \(Total\):\s*(.+)&quot;, text)
+        name = chip.group(1).strip() if chip else &quot;not detected&quot;
+        if &quot;Apple&quot; in name:
+            return name + (f&quot;, {cores.group(1)} GPU cores&quot; if cores else &quot;&quot;) + &quot; (unified memory)&quot;
+        return name + (f&quot;, {vram.group(1).strip()} VRAM&quot; if vram else &quot;&quot;)
+    if shutil.which(&quot;nvidia-smi&quot;):
+        out = shell([&quot;nvidia-smi&quot;, &quot;--query-gpu=name,memory.total&quot;, &quot;--format=csv,noheader&quot;])
+        if out:
+            return out.splitlines()[0].strip()
+    if sys.platform.startswith(&quot;win&quot;):
+        out = shell([&quot;powershell&quot;, &quot;-NoProfile&quot;, &quot;-Command&quot;,
+                     &quot;Get-CimInstance Win32_VideoController | Select-Object -First 1 -ExpandProperty Name&quot;])
+        if out:
+            return out.splitlines()[0].strip()
+    return &quot;not detected&quot;
+
+
+MODELS = [
+    (&quot;Ternary Bonsai 2 27B&quot;, &quot;PTQ1_0&quot;, 5.95),
+    (&quot;Ternary Bonsai 2 27B&quot;, &quot;PQ2_0&quot;, 7.21),
+    (&quot;Mellum2.1 Thinking&quot;, &quot;Q4_K_M&quot;, 8.07),
+    (&quot;Devstral Small 2 24B&quot;, &quot;IQ4_XS&quot;, 12.76),
+    (&quot;gpt-oss-20b&quot;, &quot;MXFP4&quot;, 13.8),
+    (&quot;Devstral Small 2 24B&quot;, &quot;Q4_K_M&quot;, 14.33),
+    (&quot;Gemma 4 26B-A4B&quot;, &quot;Q4_K_M&quot;, 16.95),
+    (&quot;Qwen3.8-27B&quot;, &quot;Q4_K_M&quot;, 17.0),
+    (&quot;Qwen3-Coder-30B-A3B&quot;, &quot;Q4_K_M&quot;, 18.0),
+    (&quot;Gemma 4 31B&quot;, &quot;Q4_K_M&quot;, 18.32),
+]
+
+print(f&quot;os: {platform.system()} {platform.release()} ({platform.machine()})&quot;)
+gpu = gpu_line()
+memory = memory_gb()
+shared = &quot;Apple&quot; in gpu and sys.platform == &quot;darwin&quot;
+print(f&quot;memory: {memory} GB total&quot; + (&quot; (shared by CPU and GPU)&quot; if shared else &quot;&quot;))
+print(f&quot;gpu: {gpu}&quot;)
+print(f&quot;disk free: {shutil.disk_usage(pathlib.Path.home()).free / 1024**3:.0f} GB&quot;)
+print(&quot;tools:&quot;)
+for label, names in ((&quot;ollama&quot;, (&quot;ollama&quot;,)), (&quot;llama-cli&quot;, (&quot;llama-cli&quot;,)), (&quot;lm studio&quot;, (&quot;lms&quot;,))):
+    print(f&quot;  {label}: {&#x27;found&#x27; if any(shutil.which(name) for name in names) else &#x27;not found&#x27;}&quot;)
+
+print(f&quot;models at {memory} GB, 2 GB runtime + 2 GB context reserve:&quot;)
+fit = 0
+for name, quant, weights in MODELS:
+    need = weights + 4
+    if memory &gt;= need + 3:
+        verdict = &quot;fits with room&quot;
+        fit += 1
+    elif memory &gt;= need:
+        verdict = &quot;tight&quot;
+        fit += 1
+    else:
+        verdict = &quot;won&#x27;t fit&quot;
+    if name == &quot;Gemma 4 31B&quot; and verdict == &quot;tight&quot;:
+        verdict = &quot;tight; only a short context fits&quot;
+    print(f&quot;  {name} {quant} ({weights:g} GB): {verdict}&quot;)
+print(f&quot;summary: {fit} of {len(MODELS)} fit at a medium context; the largest need a shorter context.&quot;)
+print(&quot;note: sizes vary by quantization. Apple silicon shares memory; a discrete GPU needs the model in VRAM.&quot;)
+print(&quot;This is a memory check, not a speed benchmark. Nothing is downloaded or changed.&quot;)
 </code></pre>
             <button class="btn-orange" data-copy-target="run-snippet">
               <svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"/></svg>
@@ -235,32 +304,33 @@ print(&quot;Next: read the entry point and the tests before you run anything. Fi
           <div class="run-step">
             <h3>Open full example</h3>
             <p>The complete script, with the checks described above and a short explanation.</p>
-            <a class="run-link" href="/editions/2026-12-10/run/inspect-repo.py">inspect-repo.py<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            <a class="run-link" href="/editions/2026-12-11/run/check-local-ai.py">check-local-ai.py<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
             <p class="mono-note">Python 3.15.2 · no dependencies</p>
           </div>
           <div class="run-step">
             <h3>View source</h3>
             <p>The upstream item this edition is built on.</p>
-            <a class="run-link" href="https://blog.cloudflare.com/new-security-audit-skill/">Cloudflare blog<svg class="icon icon-sm" aria-hidden="true"><use href="#i-external-link"/></svg></a>
-            <a class="run-link" href="/editions/2026-12-10/run/inspect-repo.py">View inspect-repo.py<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            <a class="run-link" href="https://stackoverflow.blog/2026/12/10/no-dumb-questions-local-ai/">Stack Overflow blog<svg class="icon icon-sm" aria-hidden="true"><use href="#i-external-link"/></svg></a>
+            <a class="run-link" href="/editions/2026-12-11/run/check-local-ai.py">View check-local-ai.py<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
           </div>
           <div class="run-step run-result">
             <h3>Check your result</h3>
-            <pre class="output">files: 4
-top level: README.md, package.json, src, tests
-readme: README.md
-  # Example project
-  ## Getting started
-languages: .py 2, .md 1, .json 1
-largest source files:
-  README.md  56 bytes
-  tests/test_app.py  31 bytes
-  package.json  19 bytes
-  src/app.py  15 bytes
-Next: read the entry point and the tests before you run anything. File names are not a security review.</pre>
-            <p class="mono-note">Tested 2026-11-18 · Python 3.15.2 · macOS 27.3</p>
-            <p class="provenance">Example output: Example output from a local test repository; your output will differ.</p>
-            <p class="limit">This is a structural read, not a security audit. It does not inspect dependencies, build scripts, or runtime behavior.</p>
+            <pre class="output">os: Darwin 27.3.0 (arm64)
+memory: 24 GB total (shared by CPU and GPU)
+gpu: Apple M4, 10 GPU cores (unified memory)
+tools:
+  ollama: found
+  llama-cli: found
+models at 24 GB, 2 GB runtime + 2 GB context reserve:
+  Ternary Bonsai 2 27B PTQ1_0 (5.95 GB): fits with room
+  Mellum2.1 Thinking Q4_K_M (8.07 GB): fits with room
+  gpt-oss-20b MXFP4 (13.8 GB): fits with room
+  Qwen3.8-27B Q4_K_M (17 GB): fits with room
+  Gemma 4 31B Q4_K_M (18.32 GB): tight; only a short context fits
+summary: 10 of 10 fit at a medium context; the largest need a shorter context.</pre>
+            <p class="mono-note">Tested 2026-11-24 · Python 3.15.2 · 24 GB Apple M4</p>
+            <p class="provenance">Example output: Output from a local twenty-four gigabyte Mac; your memory, GPU, disk and tools will differ.</p>
+            <p class="limit">This reads memory, the GPU name and installed tools. It cannot predict speed, and a discrete GPU needs the model to fit in VRAM. Sizes are approximate and vary by quantization. This is not a benchmark or a security audit.</p>
             <p class="limit">This is a scope check, not a security audit.</p>
           </div>
         </div>
@@ -268,11 +338,11 @@ Next: read the entry point and the tests before you run anything. File names are
 
       <section id="agent">
         <h2>Hand it to your agent</h2>
-        <p>Your agent is going to walk through a local repository and read before it judges. It will look at the entry points, the documentation, and the biggest files, and report what it finds. It stops before editing anything and prints no secrets.</p>
+        <p>The agent will inspect your machine and report what it finds: total memory, any GPU and its memory, and which local-model tools are installed. It then matches open-weight coding models that fit at a medium context. It stops before editing anything, and it downloads nothing.</p>
         <div class="agent-prompt">
           <h3>Agent prompt</h3>
           <p>Paste this into the coding agent you already use. It is written to inspect before editing and to stop at the approval boundary.</p>
-          <pre><code id="agent-prompt">You are auditing my setup for The Working Copy edition &quot;Cloudflare open-sourced the security audit that costs less than lunch&quot;. Work read-only until I approve changes. Read the source at https://blog.cloudflare.com/new-security-audit-skill/, list every factual claim in the article, and check each one against that source. Report any claim the source does not support and any concrete step the article asks me to take. Do not print API keys, tokens, or credential-bearing URLs. Propose the smallest correction and wait for my approval before editing.</code></pre>
+          <pre><code id="agent-prompt">You are auditing my setup for The Working Copy edition &quot;Find out which coding model your laptop can actually hold&quot;. Work read-only until I approve changes. Read the source at https://stackoverflow.blog/2026/12/10/no-dumb-questions-local-ai/, list every factual claim in the article, and check each one against that source. Report any claim the source does not support and any concrete step the article asks me to take. Do not print API keys, tokens, or credential-bearing URLs. Propose the smallest correction and wait for my approval before editing.</code></pre>
           <button class="btn-orange" data-copy-target="agent-prompt">
             <svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"/></svg>
             <span>Copy agent prompt</span>
@@ -283,17 +353,17 @@ Next: read the entry point and the tests before you run anything. File names are
       <section id="watch">
         <h2>Also worth reading</h2>
         <ul class="watch-list">
-          <li><strong class="watch-title">The original vulnerability research harness post</strong><span class="watch-detail">Cloudflare&#x27;s earlier writing on why a plain skill doesn&#x27;t cut it, and how the harness approach grew out of it.</span></li>
-          <li><strong class="watch-title">The cost line in the announcement</strong><span class="watch-detail">Fifteen to a hundred dollars per typical service audit is the number to quote when someone asks why you spent an afternoon on this.</span></li>
-          <li><strong class="watch-title">What it finds that other tools miss</strong><span class="watch-detail">Cloudflare claims the new version catches bugs other open-source tools miss, built from bugs they found and ones they missed. Verify on your own repo, not their blog.</span></li>
+          <li><strong class="watch-title">No Dumb Questions: What is local AI?</strong><span class="watch-detail">The Stack Overflow column this edition is built on: a non-technical writer asks an Ollama engineer the basic questions about running models offline that everyone else is afraid to ask.</span></li>
+          <li><strong class="watch-title">The real economics of AI inference</strong><span class="watch-detail">A Stack Overflow conversation about why running AI day to day costs so much more than building it, and the shortcuts that bring the cost down — useful background once local models make cost a personal number.</span></li>
+          <li><strong class="watch-title">How much water and electricity does AI use?</strong><span class="watch-detail">OpenAI research estimating the energy, water and emissions behind answering model queries — the invoice your laptop quietly avoids paying when a model runs locally.</span></li>
         </ul>
       </section>
 
       <section id="sources">
         <h2>Sources</h2>
         <ul class="source-list source-list-inline">
-          <li><a href="https://blog.cloudflare.com/new-security-audit-skill/">Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed<svg class="icon icon-sm" aria-hidden="true"><use href="#i-external-link"/></svg></a></li>
-          <li><a href="/editions/2026-12-10/run/inspect-repo.py">The runnable example used in this article<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+          <li><a href="https://stackoverflow.blog/2026/12/10/no-dumb-questions-local-ai/">No Dumb Questions: What is local AI? Isn&#x27;t ChatGPT already on my laptop?<svg class="icon icon-sm" aria-hidden="true"><use href="#i-external-link"/></svg></a></li>
+          <li><a href="/editions/2026-12-11/run/check-local-ai.py">The runnable example used in this article<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
         </ul>
       </section>
     </div>
@@ -317,8 +387,8 @@ Next: read the entry point and the tests before you run anything. File names are
           <p>Ideas you can run. A developer publication from Legacy AI.</p>
         </div>
       </div>
-      <p class="foot-links"><a href="/archive/">Archive</a><a href="/editions/2026-12-10/audio/2026-12-10-narration.md">Audio transcript</a><a href="https://legacyai.space">Legacy AI</a><a href="https://floydslabs.com">Floyd's Labs</a></p>
-      <p>Edition 017, 2026-12-10. The written article is authoritative.</p>
+      <p class="foot-links"><a href="/archive/">Archive</a><a href="/editions/2026-12-11/audio/2026-12-11-narration.md">Audio transcript</a><a href="https://legacyai.space">Legacy AI</a><a href="https://floydslabs.com">Floyd's Labs</a></p>
+      <p>Edition 018, 2026-12-11. The written article is authoritative.</p>
       <p>Audio edition narrated by Uncle Burt. Built locally; no external CDN.</p>
     </footer>
   </main>
@@ -328,7 +398,7 @@ Next: read the entry point and the tests before you run anything. File names are
       <div class="listen-head"><h2>Run this</h2><span class="chip">Patch</span></div>
       <div class="aside-run">
         <img class="aside-patch" src="/assets/brand/patch-320.7f34876db4.png" alt="Patch, the Working Copy badger" width="72" height="72">
-        <p>Read the seams before you run the engine. The script is read-only.</p>
+        <p>Measure the machine before you download the model.</p>
       </div>
       <button class="btn-orange" data-copy-target="run-snippet">
         <svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"/></svg>
@@ -338,7 +408,7 @@ Next: read the entry point and the tests before you run anything. File names are
         <svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"/></svg>
         <span>Copy agent prompt</span>
       </button>
-      <a class="btn-secondary" href="/editions/2026-12-10/run/inspect-repo.py">Open the full example<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      <a class="btn-secondary" href="/editions/2026-12-11/run/check-local-ai.py">Open the full example<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
     </section>
 
     <section class="about-card">

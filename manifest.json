@@ -4,6 +4,14 @@
   "publisher": "Legacy AI",
   "editions": [
     {
+      "slug": "2026-12-11",
+      "date": "2026-12-11",
+      "title": "Find out which coding model your laptop can actually hold",
+      "excerpt": "Everyone says local AI is the answer, but nobody asks whether your machine is the right size question. A read-only audit settles it in one run.",
+      "duration": "8:14",
+      "url": "/editions/2026-12-11/"
+    },
+    {
       "slug": "2026-12-10",
       "date": "2026-12-10",
       "title": "Cloudflare open-sourced the security audit that costs less than lunch",

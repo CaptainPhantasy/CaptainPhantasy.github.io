@@ -4,6 +4,14 @@
   "publisher": "Legacy AI",
   "editions": [
     {
+      "slug": "2026-12-12",
+      "date": "2026-12-12",
+      "title": "Your agent forgot your instructions, and it is also billing you for it",
+      "excerpt": "Long-running agents drown in their own history. Three context-engineering habits keep the requirements in, the tokens down, and the reruns away.",
+      "duration": "7:54",
+      "url": "/editions/2026-12-12/"
+    },
+    {
       "slug": "2026-12-11",
       "date": "2026-12-11",
       "title": "Find out which coding model your laptop can actually hold",
